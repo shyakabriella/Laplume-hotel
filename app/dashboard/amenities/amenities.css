@@ -1,0 +1,88 @@
+.amenities .av-filters input {
+  flex: 2 1 180px;
+  max-width: 100%;
+}
+.amenities button[aria-pressed="true"] {
+  background: #f7f2e9;
+  border-color: var(--av-gold);
+}
+.amenities button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.amenity-grid {
+  display: block;
+}
+.amenity-grid thead {
+  display: none;
+}
+.amenity-grid tbody {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+  gap: 16px;
+  padding: 16px;
+  background: #f6f8fa;
+}
+.amenity-grid tr {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: white;
+  border: 1px solid var(--av-border);
+  border-radius: 14px;
+  padding: 12px;
+}
+.amenity-grid td {
+  border: none;
+  padding: 8px;
+}
+.amenity-grid td:first-child,
+.amenity-grid td:last-child {
+  grid-column: 1/-1;
+}
+.amenity-grid td:last-child {
+  border-top: 1px solid var(--av-border);
+}
+.amenity-dialog textarea {
+  resize: vertical;
+  border: 1px solid var(--av-border);
+  border-radius: 10px;
+  padding: 10px;
+  min-width: 0;
+}
+.amenity-dialog .amenity-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.amenity-dialog input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  flex-shrink: 0;
+  accent-color: var(--av-navy);
+}
+.icon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 6px;
+  max-height: 150px;
+  overflow: auto;
+  margin-top: 10px;
+}
+.icon-list button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--av-border);
+  border-radius: 10px;
+  height: 42px;
+  cursor: pointer;
+}
+.icon-list button:hover {
+  border-color: var(--av-gold);
+}
+.amenities .icon-list button[aria-pressed="true"] {
+  background: var(--av-navy);
+  color: white;
+}

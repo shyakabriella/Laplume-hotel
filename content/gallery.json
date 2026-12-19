@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "title": "Living Space",
+    "category": "Living Rooms",
+    "image": "/images/hero/hero1.jpg",
+    "alt": "Sunlit seating area with a leather sofa, armchairs and framed prints"
+  },
+  {
+    "id": 2,
+    "title": "Interior Design",
+    "category": "Interiors",
+    "image": "/images/hero/hero2.jpg",
+    "alt": "Cream sofa and ottoman beside a wooden dining table"
+  },
+  {
+    "id": 3,
+    "title": "Bedroom",
+    "category": "Bedrooms",
+    "image": "/images/hero/hero3.jpg",
+    "alt": "Grey upholstered bed beneath a ceiling light beside tall windows"
+  },
+  {
+    "id": 4,
+    "title": "Apartment Interior",
+    "category": "Interiors",
+    "image": "/images/about/about1.jpg",
+    "alt": "Open living area with a pale sofa, glass doors and wood panelling"
+  },
+  {
+    "id": 5,
+    "title": "Contemporary Living",
+    "category": "Living Rooms",
+    "image": "/images/about/about2.jpg",
+    "alt": "Lounge with blue cushions and an open wooden staircase"
+  }
+]

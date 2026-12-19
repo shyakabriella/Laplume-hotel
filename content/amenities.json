@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Free Wi-Fi",
+    "icon": "Wifi",
+    "available": false
+  },
+  {
+    "name": "Free Parking",
+    "icon": "Car",
+    "available": false
+  },
+  {
+    "name": "Equipped Kitchen",
+    "icon": "CookingPot",
+    "available": false
+  },
+  {
+    "name": "Smart TV",
+    "icon": "Tv",
+    "available": false
+  },
+  {
+    "name": "24-Hour Security",
+    "icon": "ShieldCheck",
+    "available": false
+  },
+  {
+    "name": "Housekeeping",
+    "icon": "Sparkles",
+    "available": false
+  },
+  {
+    "name": "Airport Pickup",
+    "icon": "Plane",
+    "available": false
+  },
+  {
+    "name": "Washing Machine",
+    "icon": "WashingMachine",
+    "available": false
+  },
+  {
+    "name": "Swimming Pool",
+    "icon": "Waves",
+    "available": false
+  },
+  {
+    "name": "Restaurant",
+    "icon": "Utensils",
+    "available": false
+  },
+  {
+    "name": "Air Conditioning",
+    "icon": "Snowflake",
+    "available": false
+  },
+  {
+    "name": "Private Balcony",
+    "icon": "Sun",
+    "available": false
+  },
+  {
+    "name": "Fitness Centre",
+    "icon": "Dumbbell",
+    "available": false
+  },
+  {
+    "name": "Garden",
+    "icon": "Trees",
+    "available": false
+  },
+  {
+    "name": "Bar",
+    "icon": "Wine",
+    "available": false
+  },
+  {
+    "name": "Hot Water",
+    "icon": "ShowerHead",
+    "available": false
+  }
+]

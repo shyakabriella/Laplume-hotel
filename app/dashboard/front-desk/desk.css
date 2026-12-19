@@ -1,0 +1,59 @@
+.fd .av-stat-icon {
+  background: #f6f1e8;
+  color: #826c4a;
+}
+.fd .av-filters input {
+  flex: 1 1 180px;
+  max-width: 100%;
+}
+.fd .rate-status[data-state="occupied"] {
+  background: #d9e9f9;
+  color: #0b3553;
+}
+.fd .rate-status[data-state="cleaning"] {
+  background: #fff0ce;
+  color: #754900;
+}
+.fd button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.fd-dialog textarea {
+  border: 1px solid var(--av-border);
+  padding: 10px;
+  border-radius: 10px;
+  min-height: 80px;
+  min-width: 0;
+}
+.fd-dialog .fd-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fd-dialog input[type="checkbox"] {
+  width: 18px;
+  min-height: 0;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--av-navy);
+}
+.fd-dialog .grid > * {
+  min-width: 0;
+}
+.fd-print {
+  display: none;
+}
+@media print {
+  body:has(> .fd-print) > :not(.fd-print),
+  .fd-dialog[open] {
+    display: none !important;
+  }
+  .fd-dialog::backdrop {
+    display: none !important;
+  }
+  .fd-print {
+    display: block;
+    color: #0b3553;
+    overflow-wrap: anywhere;
+  }
+}

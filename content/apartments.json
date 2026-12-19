@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "name": "One-Bedroom Apartment",
+    "bedrooms": 1,
+    "description": "A welcoming space for solo travellers and couples looking for a personal retreat in Kigali.",
+    "images": [
+      "/images/hero/hero3.jpg",
+      "/images/about/about1.jpg",
+      "/images/hero/hero1.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Two-Bedroom Apartment",
+    "bedrooms": 2,
+    "description": "An inviting choice for small families or friends who appreciate separate bedrooms during their stay.",
+    "images": [
+      "/images/hero/hero1.jpg",
+      "/images/hero/hero3.jpg",
+      "/images/about/about2.jpg"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Three-Bedroom Apartment",
+    "bedrooms": 3,
+    "description": "Enjoy the convenience of three bedrooms when travelling with family or a group of friends.",
+    "images": [
+      "/images/about/about1.jpg",
+      "/images/hero/hero2.jpg",
+      "/images/hero/hero3.jpg"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Four-Bedroom Apartment",
+    "bedrooms": 4,
+    "description": "A spacious accommodation option for larger families and groups planning a stay together in Kigali.",
+    "images": [
+      "/images/hero/hero2.jpg",
+      "/images/about/about2.jpg",
+      "/images/hero/hero1.jpg"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Five-Bedroom Apartment",
+    "bedrooms": 5,
+    "description": "Our largest bedroom category, offering five separate bedrooms for families and groups travelling together.",
+    "images": [
+      "/images/about/about2.jpg",
+      "/images/hero/hero1.jpg",
+      "/images/hero/hero3.jpg"
+    ]
+  }
+]

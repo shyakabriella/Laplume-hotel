@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Living Space",
+    "category": "Living Rooms",
+    "image": "/images/hero/hero1.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Interior Design",
+    "category": "Interiors",
+    "image": "/images/hero/hero2.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Bedroom",
+    "category": "Bedrooms",
+    "image": "/images/hero/hero3.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Apartment Interior",
+    "category": "Interiors",
+    "image": "/images/about/about1.jpg"
+  },
+  {
+    "id": 5,
+    "title": "Contemporary Living",
+    "category": "Living Rooms",
+    "image": "/images/about/about2.jpg"
+  }
+]

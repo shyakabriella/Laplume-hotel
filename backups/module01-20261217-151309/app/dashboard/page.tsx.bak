@@ -1,0 +1,404 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+  LayoutDashboard,
+  Building2,
+  MapPin,
+  Users,
+  LogOut,
+  Menu,
+  X,
+  RefreshCw,
+  ShieldCheck,
+} from "lucide-react";
+
+type DashboardStats = {
+  total_businesses: number;
+  total_locations: number;
+  total_users: number;
+};
+
+const TOKEN_KEY = "360_admin_token";
+
+function api(path: string, token: string, method = "GET") {
+  const origin =
+    process.env.NEXT_PUBLIC_API_URL ||
+    (["localhost", "127.0.0.1"].includes(window.location.hostname)
+      ? "http://localhost:8000"
+      : "");
+
+  return fetch(
+    origin.replace(/\/$/, "") + "/api/v1/" + path,
+    {
+      method,
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      credentials: "omit",
+      cache: "no-store",
+      signal: AbortSignal.timeout(15000),
+    }
+  );
+}
+
+export default function DashboardPage() {
+  const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [error, setError] = useState("");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadDashboard() {
+      try {
+        const token = sessionStorage.getItem(TOKEN_KEY);
+
+        if (!token) {
+          window.location.replace("/login/");
+          return;
+        }
+
+        const response = await api("platform/dashboard", token);
+
+        if (!active || sessionStorage.getItem(TOKEN_KEY) !== token) {
+          return;
+        }
+
+        if (response.status === 401) {
+          sessionStorage.removeItem(TOKEN_KEY);
+          window.location.replace("/login/");
+          return;
+        }
+
+        if (response.status === 403) {
+          setError("You do not have administrator access.");
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Dashboard request failed");
+        }
+
+        const result = await response.json();
+
+        if (
+          !result.data ||
+          result.data.total_businesses == null ||
+          result.data.total_locations == null ||
+          result.data.total_users == null
+        ) {
+          throw new Error("Invalid dashboard response");
+        }
+
+        if (active && sessionStorage.getItem(TOKEN_KEY) === token) {
+          setStats(result.data);
+        }
+      } catch {
+        if (active) {
+          setError("Unable to load dashboard. Please try again.");
+        }
+      }
+    }
+
+    function handlePageShow(event: PageTransitionEvent) {
+      if (event.persisted) {
+        window.location.reload();
+      }
+    }
+
+    window.addEventListener("pageshow", handlePageShow);
+
+    void loadDashboard();
+
+    return () => {
+      active = false;
+      window.removeEventListener("pageshow", handlePageShow);
+    };
+  }, []);
+
+  async function logout() {
+    if (loggingOut) return;
+
+    setLoggingOut(true);
+    setStats(null);
+
+    try {
+      const token = sessionStorage.getItem(TOKEN_KEY);
+
+      sessionStorage.removeItem(TOKEN_KEY);
+
+      if (token) {
+        const response = await api("auth/logout", token, "POST");
+
+        if (!response.ok && response.status !== 401) {
+          throw new Error("Logout failed");
+        }
+      }
+    } catch {
+      window.alert(
+        "Server sign-out could not be confirmed. Close this tab if using a shared device."
+      );
+    } finally {
+      window.location.replace("/login/");
+    }
+  }
+
+  if (loggingOut) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-slate-50">
+        Signing out...
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-slate-50 p-6">
+        <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-sm">
+          <ShieldCheck className="mx-auto mb-5 text-red-500" size={42} />
+
+          <h1 className="text-2xl font-semibold text-slate-900">
+            Dashboard unavailable
+          </h1>
+
+          <p className="my-5 text-slate-600">{error}</p>
+
+          <button
+            onClick={() => window.location.reload()}
+            className="w-full rounded-lg bg-[#0b3550] py-3 text-white"
+          >
+            Retry
+          </button>
+
+          <button
+            onClick={logout}
+            className="mt-4 text-sm text-red-600"
+          >
+            Sign out
+          </button>
+        </div>
+      </main>
+    );
+  }
+
+  if (!stats) {
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-slate-50">
+        <RefreshCw
+          className="animate-spin text-[#0b3550]"
+          size={36}
+        />
+
+        <p className="text-slate-600">
+          Verifying your session...
+        </p>
+      </main>
+    );
+  }
+
+  const cards = [
+    {
+      title: "Total Businesses",
+      value: stats.total_businesses,
+      icon: Building2,
+      style: "bg-blue-50 text-blue-700",
+    },
+    {
+      title: "Total Locations",
+      value: stats.total_locations,
+      icon: MapPin,
+      style: "bg-emerald-50 text-emerald-700",
+    },
+    {
+      title: "Total Users",
+      value: stats.total_users,
+      icon: Users,
+      style: "bg-amber-50 text-amber-700",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#f4f6f9] text-slate-800">
+
+      {sidebarOpen && (
+        <button
+          aria-label="Close sidebar"
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 z-30 bg-black/40 lg:hidden"
+        />
+      )}
+
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-[#0b3550] text-white transition-transform duration-300 ${
+          sidebarOpen
+            ? "translate-x-0"
+            : "-translate-x-full lg:translate-x-0"
+        }`}
+      >
+        <div className="flex items-center justify-between border-b border-white/10 px-6 py-7">
+
+          <div>
+            <div className="text-2xl font-bold">
+              360 VIEW
+            </div>
+
+            <p className="mt-1 text-xs tracking-[0.18em] text-[#d5c49d]">
+              APARTMENT KABEZA
+            </p>
+          </div>
+
+          <button
+            aria-label="Close navigation"
+            onClick={() => setSidebarOpen(false)}
+            className="lg:hidden"
+          >
+            <X size={22} />
+          </button>
+        </div>
+
+        <nav className="flex-1 p-4">
+          <p className="mb-4 px-3 text-xs tracking-widest text-white/50">
+            MAIN MENU
+          </p>
+
+          <button
+            aria-current="page"
+            onClick={() => setSidebarOpen(false)}
+            className="flex w-full items-center gap-3 rounded-xl bg-white/15 px-4 py-3 text-left"
+          >
+            <LayoutDashboard size={20} />
+            Dashboard
+          </button>
+        </nav>
+
+        <div className="border-t border-white/10 p-4">
+          <button
+            onClick={logout}
+            className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-white/80 transition hover:bg-red-500/20 hover:text-white"
+          >
+            <LogOut size={20} />
+            Sign out
+          </button>
+        </div>
+      </aside>
+
+      <div className="lg:ml-64">
+        <header className="sticky top-0 z-20 flex h-20 items-center justify-between border-b border-slate-200 bg-white px-5 md:px-8">
+
+          <div className="flex items-center gap-4">
+            <button
+              aria-label="Open navigation"
+              onClick={() => setSidebarOpen(true)}
+              className="lg:hidden"
+            >
+              <Menu size={24} />
+            </button>
+
+            <span className="font-semibold text-[#0b3550]">
+              Administration
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="hidden text-right sm:block">
+              <p className="text-sm font-semibold">
+                Administrator
+              </p>
+
+              <p className="text-xs text-slate-500">
+                Platform management
+              </p>
+            </div>
+
+            <div className="grid h-11 w-11 place-items-center rounded-full bg-[#0b3550] font-semibold text-white">
+              A
+            </div>
+          </div>
+        </header>
+
+        <main className="p-5 md:p-8">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 className="text-3xl font-semibold text-[#0b3550]">
+                Dashboard
+              </h1>
+
+              <p className="mt-2 text-sm text-slate-500">
+                Welcome back. Here is your platform overview.
+              </p>
+            </div>
+
+            <button
+              onClick={() => window.location.reload()}
+              className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm transition hover:bg-slate-100"
+            >
+              <RefreshCw size={16} />
+              Refresh
+            </button>
+          </div>
+
+          <section className="grid grid-cols-1 gap-5 md:grid-cols-3">
+
+            {cards.map((card) => {
+              const Icon = card.icon;
+
+              return (
+                <article
+                  key={card.title}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-sm font-medium text-slate-500">
+                      {card.title}
+                    </p>
+
+                    <div
+                      className={`rounded-xl p-3 ${card.style}`}
+                    >
+                      <Icon size={24} />
+                    </div>
+                  </div>
+
+                  <p className="mt-5 text-4xl font-bold text-[#0b3550]">
+                    {card.value}
+                  </p>
+                </article>
+              );
+            })}
+          </section>
+
+          <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+
+            <h2 className="mb-5 text-xl font-semibold text-[#0b3550]">
+              Platform summary
+            </h2>
+
+            <div className="divide-y divide-slate-100">
+              {cards.map((card) => (
+                <div
+                  key={card.title}
+                  className="flex items-center justify-between py-4"
+                >
+                  <span className="text-slate-600">
+                    {card.title}
+                  </span>
+
+                  <span className="font-semibold text-[#0b3550]">
+                    {card.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <footer className="mt-10 text-center text-xs text-slate-500">
+            © 360 View Apartment Kabeza
+          </footer>
+        </main>
+      </div>
+    </div>
+  );
+}

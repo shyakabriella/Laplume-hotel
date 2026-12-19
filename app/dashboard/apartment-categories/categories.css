@@ -1,0 +1,32 @@
+.category :is(input:not([type="file"]), textarea, select) {
+  padding: 10px 12px;
+  min-height: 42px;
+  border: 1px solid #d5dee6;
+  border-radius: 9px;
+  background: white;
+  max-width: 100%;
+  text-transform: none;
+}
+.category label {
+  display: block;
+  min-width: 0;
+  font-weight: 500;
+}
+.category label :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  font-weight: 400;
+  margin-top: 6px;
+}
+.category dialog {
+  overscroll-behavior: contain;
+}
+.category fieldset:disabled {
+  opacity: 0.7;
+}
+.category :disabled {
+  cursor: default;
+}
+.category article:hover {
+  background: #fafbfd;
+}

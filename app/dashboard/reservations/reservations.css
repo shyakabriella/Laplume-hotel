@@ -1,0 +1,167 @@
+.reservations .av-stat-icon {
+  background: #f7f1e6;
+  color: #806840;
+}
+.reservations .av-filters :is(input, select, label) {
+  min-width: 0;
+  max-width: 100%;
+}
+.reservations .av-filters input[type="search"] {
+  flex: 2 1 235px;
+}
+.reservations .av-filters select {
+  flex: 1 1 145px;
+}
+.reservations button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.rs-calendar {
+  min-width: 780px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.rs-calendar > div,
+.rs-calendar > strong {
+  padding: 8px;
+  border: 1px solid var(--av-border);
+}
+.rs-calendar > div {
+  min-height: 115px;
+  font-size: 12px;
+}
+.rs-calendar button {
+  display: block;
+  width: 100%;
+  overflow-wrap: anywhere;
+  margin-top: 5px;
+  text-align: left;
+  padding: 7px;
+  border-radius: 7px;
+  cursor: pointer;
+  border-left: 3px solid currentColor;
+}
+.reservations [data-state="pending"] {
+  color: #83590d;
+  background: #fff2cf;
+}
+.reservations [data-state="confirmed"] {
+  color: #116344;
+  background: #def4e9;
+}
+.reservations [data-state="no_show"] {
+  color: #8f3030;
+  background: #ffe6e6;
+}
+.rs-dialog {
+  width: min(94vw, 740px);
+}
+.rs-dialog .grid > *,
+.rs-dialog fieldset {
+  min-width: 0;
+}
+.rs-dialog textarea {
+  border: 1px solid var(--av-border);
+  border-radius: 10px;
+  resize: vertical;
+  min-height: 76px;
+  padding: 10px;
+  min-width: 0;
+}
+.rs-dialog summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.rs-dialog .rs-check,
+.rs-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--av-border);
+}
+.rs-dialog .rs-check {
+  cursor: pointer;
+}
+.rs-dialog .rs-check strong {
+  margin-left: auto;
+}
+.rs-dialog input[type="checkbox"] {
+  min-height: 0;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--av-navy);
+}
+.rs-brand {
+  border-bottom: 2px solid var(--av-gold);
+}
+.rs-brand strong {
+  font-size: 20px;
+}
+.rs-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.rs-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--av-muted);
+}
+.rs-steps li {
+  border-bottom: 3px solid var(--av-border);
+  padding-bottom: 8px;
+}
+.rs-steps [aria-current="step"] {
+  border-color: var(--av-gold);
+  color: var(--av-navy);
+  font-weight: 650;
+}
+.rs-quote {
+  padding: 8px 12px;
+  background: #f5f7fa;
+  border-radius: 12px;
+}
+@media (max-width: 590px) {
+  .rs-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rs-steps {
+    font-size: 12px;
+  }
+  .rs-dialog .av-toolbar {
+    padding: 14px;
+  }
+}
+.rs-print {
+  display: none;
+}
+@media print {
+  body:has(> .rs-print) > :not(.rs-print),
+  .rs-print .rs-private,
+  .rs-dialog[open] {
+    display: none !important;
+  }
+  body:has(> .rs-print) {
+    overflow: visible !important;
+    height: auto !important;
+  }
+  .rs-dialog::backdrop {
+    display: none !important;
+    background: transparent;
+  }
+  .rs-print {
+    display: block;
+    color: #0b3553;
+    --av-gold: #99886c;
+    --av-navy: #0b3553;
+    overflow-wrap: anywhere;
+  }
+  .rs-print .rs-quote {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,81 @@
+.about-page {
+  --brass: #796748;
+  --sand: #d5bf98;
+  --paper: #faf9f6;
+}
+
+.about-page :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  scroll-margin-top: 115px;
+}
+
+.about-page .wrap {
+  width: min(88%, 1320px);
+  margin-inline: auto;
+  padding-block: clamp(4rem, 8vw, 8rem);
+}
+
+.about-page h2 {
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.about-page em { color: var(--brass); }
+.about-page .inverse em { color: var(--sand); }
+
+.about-page .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.about-page .eyebrow::before,
+.about-page .inverse .eyebrow::after {
+  content: "";
+  width: clamp(1rem, 4vw, 4rem);
+  height: 1px;
+  background: currentColor;
+}
+
+.about-page .inverse .eyebrow {
+  color: var(--sand);
+  justify-content: center;
+}
+
+.about-page .copy {
+  color: #505861;
+  line-height: 1.85;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+}
+
+.stay-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.1rem clamp(1rem, 2vw, 2rem);
+  border: 1px solid transparent;
+  font-size: .6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  transition: background-color .3s, color .3s;
+}
+
+.stay-action.navy { background: var(--primary); color: white; }
+.stay-action.white { background: white; color: var(--primary); }
+.stay-action.outline { border-color: white; }
+.stay-action:hover { background: var(--sand); color: #061f33; border-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page [style*="transform"] { transform: none !important; }
+}

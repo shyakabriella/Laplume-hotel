@@ -1,0 +1,9 @@
+export const links = [
+  { name: "Home", href: "/" },
+  { name: "About Us", href: "/about/" },
+  { name: "Apartments", href: "/#apartments" },
+  { name: "Amenities", href: "/#amenities" },
+  { name: "Gallery", href: "/#gallery" },
+  { name: "Contact", href: "/#contact" },
+];
+

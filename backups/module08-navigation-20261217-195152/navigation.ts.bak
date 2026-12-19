@@ -1,0 +1,105 @@
+import {
+  Users,
+  CalendarDays,
+  Building2,
+  KeyRound,
+  Wallet,
+  Wrench,
+  Globe,
+  ChartColumn,
+  Shield,
+  Settings,
+  LayoutDashboard,
+  type LucideIcon,
+} from "lucide-react";
+type Destination =
+  | { label: string; enabled: false }
+  | { label: string; enabled: true; href: string };
+type Group = { title: string; icon: LucideIcon; items: Destination[] };
+function future(title: string, icon: LucideIcon, labels: string[]): Group {
+  return {
+    title,
+    icon,
+    items: labels.map((label) => ({ label, enabled: false })),
+  };
+}
+export const navigation: Group[] = [
+  {
+    title: "Dashboard",
+    icon: LayoutDashboard,
+    items: [{ label: "Overview", enabled: true, href: "/dashboard/" }],
+  },
+  future("CRM", Users, [
+    "Customers",
+    "Leads & Enquiries",
+    "Sales Pipeline",
+    "Communications",
+    "Follow-ups",
+  ]),
+  future("Reservations", CalendarDays, [
+    "All Reservations",
+    "New Reservation",
+    "Booking Calendar",
+    "Check-in",
+    "Check-out",
+  ]),
+  {
+    title: "Apartments",
+    icon: Building2,
+    items: [
+      {
+        label: "Apartment Categories",
+        enabled: true,
+        href: "/dashboard/apartment-categories/",
+      },
+      ...future("Apartments", Building2, [
+        "Apartment Units",
+        "Availability",
+        "Pricing & Rates",
+        "Amenities",
+      ]).items,
+    ],
+  },
+  future("Long-term Rentals", KeyRound, [
+    "Tenants",
+    "Contracts",
+    "Renewals",
+    "Deposits",
+  ]),
+  future("Finance", Wallet, [
+    "Invoices",
+    "Payments",
+    "Receipts",
+    "Expenses",
+    "Refunds",
+  ]),
+  future("Operations", Wrench, ["Housekeeping", "Maintenance", "Inventory"]),
+  future("Website Management", Globe, [
+    "Homepage",
+    "About Us",
+    "Apartments",
+    "Amenities",
+    "Gallery",
+    "Contact Information",
+    "Media Library",
+    "SEO Settings",
+  ]),
+  future("Reports", ChartColumn, [
+    "Financial Reports",
+    "Reservation Reports",
+    "Customer Reports",
+    "Operational Reports",
+  ]),
+  future("Administration", Shield, [
+    "Businesses",
+    "Locations",
+    "Users",
+    "Roles & Permissions",
+    "Audit Logs",
+  ]),
+  future("Settings", Settings, [
+    "General Settings",
+    "Notifications",
+    "Integrations",
+  ]),
+];

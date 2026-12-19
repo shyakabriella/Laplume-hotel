@@ -1,0 +1,115 @@
+.pricing .av-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pricing .av-stat-icon {
+  background: #f6f1e8;
+  color: #826c4a;
+}
+.pricing .av-filters select {
+  flex: 1 1 150px;
+  max-width: 100%;
+}
+.rate-table {
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+}
+.rate-table :is(th, td) {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--av-border);
+  overflow-wrap: anywhere;
+}
+.rate-table th {
+  background: #f7f9fb;
+  color: var(--av-muted);
+  font-size: 13px;
+}
+.rate-table small {
+  display: block;
+  color: var(--av-muted);
+  margin-top: 4px;
+  font-size: 12px;
+}
+.rate-table button {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.rate-table button:hover {
+  text-decoration: underline;
+}
+.rate-status {
+  display: inline-block;
+  border-radius: 20px;
+  background: #eef1f4;
+  color: #475569;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.rate-status[data-state="Active"] {
+  background: #e7f7ef;
+  color: #14663b;
+}
+.rate-status[data-state="Scheduled"] {
+  background: #faf2df;
+  color: #79581e;
+}
+.rate-dialog {
+  margin: auto;
+  border: 0;
+  background: white;
+  color: var(--av-navy);
+  border-radius: 18px;
+  width: min(94vw, 620px);
+  max-height: 90dvh;
+  overflow-wrap: anywhere;
+}
+.rate-dialog::backdrop {
+  background: #06274080;
+}
+.rate-dialog label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 500;
+}
+.rate-dialog :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--av-border);
+  border-radius: 10px;
+  font-weight: 400;
+  min-height: 44px;
+  background: white;
+}
+.rate-dialog :focus-visible {
+  outline: 2px solid var(--av-gold);
+}
+@media (max-width: 1150px) {
+  .rate-table,
+  .rate-table tbody {
+    display: block;
+  }
+  .rate-table thead {
+    display: none;
+  }
+  .rate-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 14px;
+    border-bottom: 1px solid var(--av-border);
+  }
+  .rate-table td {
+    border: 0;
+    padding: 7px;
+  }
+  .rate-table td:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 740px) {
+  .pricing .av-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
