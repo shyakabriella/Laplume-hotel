@@ -30,10 +30,10 @@ function Summary({ booking: b }: { booking: Details }) {
   return (
     <div className="grid gap-3">
       <div className="rs-brand">
-        <img src="/images/brand/logo.png" alt="" width="62" height="62" />
+        <img src="/images/brand/plume.svg" alt="" width="62" height="62" />
         <div>
-          <strong>360 View Apartment Kabeza</strong>
-          <p>Kabeza, Kigali · 360-KABEZA</p>
+          <strong>La Plume Hotel</strong>
+          <p>Kigali</p>
         </div>
       </div>
       <h3 className="av-period">
@@ -51,7 +51,7 @@ function Summary({ booking: b }: { booking: Details }) {
       </p>
       {b.units.map((u) => (
         <p key={u.public_id}>
-          Apartment {u.unit_number} · {u.category}
+          Room {u.unit_number} · {u.category}
         </p>
       ))}
       <p>

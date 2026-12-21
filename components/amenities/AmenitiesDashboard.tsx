@@ -129,7 +129,7 @@ export default function AmenitiesDashboard() {
       <header className="av-heading">
         <div>
           <h1>Amenities</h1>
-          <p>360 View Apartment Kabeza · 360-KABEZA</p>
+          <p>La Plume Hotel</p>
         </div>
         <div className="av-toolbar-group">
           {can("categories") && (
@@ -303,15 +303,15 @@ export default function AmenitiesDashboard() {
                 ))}
               </select>
               <select
-                aria-label="Apartment assignments"
+                aria-label="Room assignments"
                 className="av-input"
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
               >
-                <option value="">All apartments</option>
+                <option value="">All rooms</option>
                 {units.map((u) => (
                   <option key={u.public_id} value={u.public_id}>
-                    Apartment {u.name}
+                    Room {u.name}
                   </option>
                 ))}
               </select>

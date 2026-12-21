@@ -1,6 +1,6 @@
 import Reservations from "@/components/reservations/Reservations";
 export const metadata = {
-  title: "Cancelled Reservations | 360 View Apartment Kabeza",
+  title: "Cancelled Reservations | La Plume Hotel",
 };
 export default function Page() {
   return <Reservations view="cancelled" />;

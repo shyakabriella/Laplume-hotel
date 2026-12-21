@@ -73,8 +73,8 @@ export default function UnitEditor({
 
       saved(
         unit
-          ? "Apartment unit updated successfully."
-          : "Apartment unit registered successfully."
+          ? "Room updated successfully."
+          : "Room registered successfully."
       );
     } catch (e) {
       setError((e as Error).message);
@@ -95,7 +95,7 @@ export default function UnitEditor({
       <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-5">
 
         <div className="flex items-center gap-4">
-          <div className="rounded-xl bg-[#0B3553]/10 p-3">
+          <div className="rounded-xl bg-[#030164]/10 p-3">
             <Building2 size={25} />
           </div>
 
@@ -105,12 +105,12 @@ export default function UnitEditor({
               className="text-xl font-semibold"
             >
               {unit
-                ? "Edit Apartment Unit"
-                : "Register Apartment Unit"}
+                ? "Edit Room"
+                : "Register Room"}
             </h2>
 
             <p className="mt-1 text-sm text-slate-500">
-              360 View Apartment Kabeza
+              La Plume Hotel
             </p>
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function UnitEditor({
             </label>
 
             <label>
-              Apartment Category *
+              Room Category *
               <select
                 name="category_public_id"
                 required
@@ -190,14 +190,14 @@ export default function UnitEditor({
                 name="name"
                 maxLength={255}
                 defaultValue={unit?.name || ""}
-                placeholder="Example: Apartment A101"
+                placeholder="Example: Room A101"
               />
             </label>
 
           </div>
 
           <h3 className="mb-5 mt-8 border-b border-slate-100 pb-3 text-base font-semibold">
-            Apartment Details
+            Room Details
           </h3>
 
           <div className="grid gap-5 md:grid-cols-2">
@@ -235,7 +235,7 @@ export default function UnitEditor({
             </label>
 
             <label>
-              Apartment Size (m²)
+              Room Size (m²)
               <input
                 name="size_sqm"
                 type="number"
@@ -266,7 +266,7 @@ export default function UnitEditor({
                 rows={3}
                 maxLength={5000}
                 defaultValue={unit?.description || ""}
-                placeholder="Enter apartment description"
+                placeholder="Enter room description"
               />
             </label>
 

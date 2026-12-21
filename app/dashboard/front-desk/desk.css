@@ -8,7 +8,7 @@
 }
 .fd .rate-status[data-state="occupied"] {
   background: #d9e9f9;
-  color: #0b3553;
+  color: #030164;
 }
 .fd .rate-status[data-state="cleaning"] {
   background: #fff0ce;
@@ -53,7 +53,7 @@
   }
   .fd-print {
     display: block;
-    color: #0b3553;
+    color: #030164;
     overflow-wrap: anywhere;
   }
 }

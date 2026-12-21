@@ -4,7 +4,7 @@ import LoginForm from "./LoginForm";
 
 export const metadata: Metadata = {
   title: "Log In",
-  description: "Sign in to your 360 View Apartment account.",
+  description: "Sign in to your La Plume Hotel account.",
 };
 
 export default function LoginPage() {

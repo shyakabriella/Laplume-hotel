@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, BedDouble } from "lucide-react";
-import { apartmentHref } from "@/lib/navigation";
-import apartments from "@/content/apartments.json";
+import { roomHref } from "@/lib/navigation";
+import rooms from "@/content/rooms.json";
 import { Action, Reveal } from "./Motion";
 
-export default function ApartmentCollection() {
-  const [selected, setSelected] = useState(apartments[0]);
+export default function RoomCollection() {
+  const [selected, setSelected] = useState(rooms[0]);
   const reduced = useReducedMotion();
 
   return (
@@ -19,15 +19,15 @@ export default function ApartmentCollection() {
       </Reveal>
       <div className="mt-9 grid gap-6 lg:mt-14 lg:grid-cols-[36%_1fr] lg:gap-x-[6%]">
         <select
-          aria-label="Apartment category"
+          aria-label="Room category"
           value={selected.id}
-          onChange={(event) => setSelected(apartments[event.target.selectedIndex])}
+          onChange={(event) => setSelected(rooms[event.target.selectedIndex])}
           className="w-full min-w-0 border border-gold bg-white p-4 lg:hidden"
         >
-          {apartments.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+          {rooms.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
-        <div role="group" aria-label="Apartment category" className="hidden border-t border-gold/40 lg:block">
-          {apartments.map((item) => (
+        <div role="group" aria-label="Room category" className="hidden border-t border-gold/40 lg:block">
+          {rooms.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -56,20 +56,20 @@ export default function ApartmentCollection() {
               className="absolute inset-0 size-full object-cover"
             />
           </AnimatePresence>
-          <small className="absolute right-0 bottom-0 bg-[#061F33]/80 px-3 py-2 text-xs text-white">Sample photography</small>
+          <small className="absolute right-0 bottom-0 bg-[#030164]/80 px-3 py-2 text-xs text-white">Sample photography</small>
         </div>
         <div>
           <div aria-live="polite" aria-atomic="true">
             <motion.div key={selected.id} initial={{ opacity: 0.8 }} animate={{ opacity: 1 }} transition={{ duration: reduced ? 0 : 0.4 }}>
               <p className="mb-3 flex items-center gap-3 text-sm font-medium">
                 <BedDouble strokeWidth={1.4} />
-                {selected.bedrooms} {selected.bedrooms === 1 ? "Bedroom" : "Bedrooms"}
+                Room enquiry
               </p>
               <p className="copy min-h-[5.55em]">{selected.description}</p>
             </motion.div>
           </div>
           <div className="mt-5">
-            <Action href={apartmentHref(selected.name)}>Explore Apartment</Action>
+            <Action href={roomHref(selected.name)}>View stay details</Action>
           </div>
         </div>
       </div>

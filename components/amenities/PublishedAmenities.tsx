@@ -62,8 +62,8 @@ export function PublishedIntro() {
   return (
     <p className="copy mt-7">
       {items.length
-        ? "Explore the amenities listed below. For details about a particular apartment, ask about your preferred dates and any additional charges."
-        : "We haven’t published a confirmed list of amenities yet. If a particular facility is essential for your stay, please check that it’s available in your chosen apartment before booking."}
+        ? "Explore the amenities listed below. For details about a particular room, ask about your preferred dates and any additional charges."
+        : "We haven’t published a confirmed list of amenities yet. If a particular facility is essential for your stay, please check that it’s available in your chosen room before booking."}
     </p>
   );
 }

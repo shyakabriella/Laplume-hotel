@@ -20,7 +20,7 @@ export default function PageHero({
   const reduced = useReducedMotion();
 
   return (
-    <section className="relative isolate grid min-h-[54svh] place-items-center overflow-hidden bg-[#061F33] px-4 pt-24 pb-20 text-center text-white lg:min-h-[68svh] lg:pt-32 lg:pb-24">
+    <section className="relative isolate grid min-h-[54svh] place-items-center overflow-hidden bg-[#030164] px-4 pt-24 pb-20 text-center text-white lg:min-h-[68svh] lg:pt-32 lg:pb-24">
       <motion.img
         src={image}
         alt=""
@@ -36,7 +36,7 @@ export default function PageHero({
         transition={{ duration: reduced ? 0 : 0.85 }}
         className="min-w-0 motion-reduce:transform-none! motion-reduce:opacity-100!"
       >
-        <p className="flex items-center justify-center gap-2 text-[10px] max-[360px]:tracking-[.1em] sm:gap-3 font-medium uppercase tracking-[.2em] text-[#F1DCB6] before:h-px before:w-6 before:bg-current after:h-px after:w-6 after:bg-current sm:text-xs sm:tracking-[.32em] sm:before:w-14 sm:after:w-14">
+        <p className="flex items-center justify-center gap-2 text-[10px] max-[360px]:tracking-[.1em] sm:gap-3 font-medium uppercase tracking-[.2em] text-[#E8E085] before:h-px before:w-6 before:bg-current after:h-px after:w-6 after:bg-current sm:text-xs sm:tracking-[.32em] sm:before:w-14 sm:after:w-14">
           {eyebrow}
         </p>
         <h1 className="my-4 text-[clamp(2.25rem,7vw,7rem)] leading-none font-medium text-balance data-[short=true]:text-[clamp(3.75rem,8vw,8rem)]" data-short={title.length < 10}>{title}</h1>
@@ -48,7 +48,7 @@ export default function PageHero({
             <Link href={parent.href} className="underline-offset-4 hover:underline">{parent.label}</Link>
             <span aria-hidden="true">/</span>
           </>}
-          <span aria-current="page" className="text-[#F1DCB6]">{breadcrumbLabel}</span>
+          <span aria-current="page" className="text-[#E8E085]">{breadcrumbLabel}</span>
         </nav>
       </motion.div>
       <a href={scrollTarget} aria-label="Scroll to next section" className="absolute bottom-3 grid size-11 place-items-center rounded-full border border-white/50 transition-colors hover:bg-white/20 lg:bottom-6">

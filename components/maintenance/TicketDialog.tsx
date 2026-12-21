@@ -46,7 +46,7 @@ function Editor({ ticket: t, catalog }: { ticket?: Ticket; catalog: Catalog }) {
             setBlock(false);
           }}
         >
-          <option value="unit">Apartment</option>
+          <option value="unit">Room</option>
           <option value="common">Common area</option>
         </select>
       </label>
@@ -62,9 +62,9 @@ function Editor({ ticket: t, catalog }: { ticket?: Ticket; catalog: Catalog }) {
         </label>
       ) : (
         <label>
-          Apartment
+          Room
           <select name="unit_id" required defaultValue={t?.unit_id ?? ""}>
-            <option value="">Choose apartment</option>
+            <option value="">Choose room</option>
             {catalog.units.map((u) => (
               <option key={u.public_id} value={u.public_id}>
                 {u.unit_number}
@@ -130,7 +130,7 @@ function Editor({ ticket: t, catalog }: { ticket?: Ticket; catalog: Catalog }) {
             onChange={(e) => setBlock(e.target.value === "1")}
           >
             <option value="0">Keep availability unchanged</option>
-            <option value="1">Block apartment for these dates</option>
+            <option value="1">Block room for these dates</option>
           </select>
         </label>
       ) : (

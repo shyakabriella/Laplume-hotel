@@ -77,7 +77,7 @@ export function closed(t: Ticket) {
   return ["completed", "cancelled"].includes(t.status);
 }
 export function place(t: Ticket) {
-  return t.unit_number ? "Apartment " + t.unit_number : t.common_area;
+  return t.unit_number ? "Room " + t.unit_number : t.common_area;
 }
 export function money(currency: string, value: string | null) {
   return value === null

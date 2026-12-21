@@ -244,7 +244,7 @@ export default function Dashboard() {
       <header className="av-heading">
         <div>
           <h1>Maintenance</h1>
-          <p>360 View Apartment Kabeza · 360-KABEZA</p>
+          <p>La Plume Hotel</p>
         </div>
         {can("create") && (
           <button
@@ -322,7 +322,7 @@ export default function Dashboard() {
             <option value="common">Common areas</option>
             {units.map((u) => (
               <option value={u.public_id} key={u.public_id}>
-                Apartment {u.unit_number}
+                Room {u.unit_number}
               </option>
             ))}
           </select>

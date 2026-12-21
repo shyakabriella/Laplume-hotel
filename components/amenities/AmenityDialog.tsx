@@ -204,7 +204,7 @@ function Assign({ item, catalog }: { item: Amenity; catalog: Catalog }) {
     <>
       <p className="col-span-full">
         Property setting ·{" "}
-        {effective(item)?.included ? "Included" : "Not included"}. Apartment
+        {effective(item)?.included ? "Included" : "Not included"}. Room
         overrides take priority over category settings, then the property
         setting.
       </p>
@@ -221,8 +221,8 @@ function Assign({ item, catalog }: { item: Amenity; catalog: Catalog }) {
             setMode("");
           }}
         >
-          <option value="unit">Apartment units</option>
-          <option value="category">Apartment categories</option>
+          <option value="unit">Rooms</option>
+          <option value="category">Room categories</option>
           <option value="property">Entire property</option>
         </select>
       </label>
@@ -256,7 +256,7 @@ function Assign({ item, catalog }: { item: Amenity; catalog: Catalog }) {
           </label>
           {scope === "unit" && (
             <label>
-              Apartment category
+              Room category
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}

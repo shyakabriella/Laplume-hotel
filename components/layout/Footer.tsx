@@ -6,10 +6,10 @@ import {
 } from "lucide-react";
 
 import contact from "@/content/contact.json";
-import apartments from "@/content/apartments.json";
+import rooms from "@/content/rooms.json";
 
 import Link from "next/link";
-import { apartmentHref, links } from "@/lib/navigation";
+import { roomHref, links } from "@/lib/navigation";
 
 export default function Footer({ showBanner = true }: { showBanner?: boolean }) {
   const year = new Date().getFullYear();
@@ -21,7 +21,7 @@ export default function Footer({ showBanner = true }: { showBanner?: boolean }) 
   ].filter((item) => item.url);
 
   return (
-    <footer className="relative overflow-hidden bg-[#061F33] text-white">
+    <footer className="relative overflow-hidden bg-[#030164] text-white">
 
       {/* DECORATIVE BRAND TEXT */}
 
@@ -32,7 +32,7 @@ export default function Footer({ showBanner = true }: { showBanner?: boolean }) 
           fontFamily: "Cormorant Garamond, serif",
         }}
       >
-        360°
+        La Plume Hotel
       </div>
 
       {/* TOP RESERVATION BANNER */}
@@ -42,25 +42,25 @@ export default function Footer({ showBanner = true }: { showBanner?: boolean }) 
           <div className="mx-auto flex w-[90%] max-w-[1450px] flex-col justify-between gap-8 py-14 lg:flex-row lg:items-center lg:py-20">
 
             <div>
-              <p className="mb-4 text-[10px] uppercase tracking-[4px] text-[#D5BF98]">
-                360 View Apartment
+              <p className="mb-4 text-[10px] uppercase tracking-[4px] text-[#E8E085]">
+                La Plume Hotel
               </p>
 
               <h2 className="text-4xl font-medium leading-tight md:text-6xl">
                 Plan Your Stay{" "}
-                <span className="italic text-[#D5BF98]">
+                <span className="italic text-[#E8E085]">
                   in Kigali
                 </span>
               </h2>
             </div>
 
             <a
-              href={contact.bookingUrl || "/apartments/"}
-              className="group inline-flex w-fit items-center gap-7 bg-[#99886C] px-9 py-5 text-xs font-medium uppercase tracking-[2px] text-white transition-all duration-500 hover:bg-white hover:text-[#0B3553]"
+              href={contact.bookingUrl || "/contact/#enquiry"}
+              className="group inline-flex w-fit items-center gap-7 bg-[#363199] px-9 py-5 text-xs font-medium uppercase tracking-[2px] text-white transition-all duration-500 hover:bg-white hover:text-[#030164]"
             >
               {contact.bookingUrl
                 ? "Book Your Stay"
-                : "Explore Apartments"}
+                : "Enquire about a stay"}
 
               <ArrowUpRight
                 size={20}
@@ -80,19 +80,14 @@ export default function Footer({ showBanner = true }: { showBanner?: boolean }) 
         <div>
           <Link
             href="/"
-            className="mb-7 inline-block overflow-hidden bg-white"
+            className="mb-7 inline-flex items-center gap-2 font-serif text-4xl"
           >
-            <img
-              src="/images/brand/logo.png"
-              alt="360 View Apartment Kabeza"
-              className="h-[105px] w-[175px] object-cover"
-              loading="lazy"
-            />
+            <img src="/images/brand/plume.svg" alt="" width="35" />La Plume Hotel
           </Link>
 
           <p className="max-w-[320px] text-[15px] font-light leading-8 text-white/70">
-            Discover one to five-bedroom apartments in
-            Kabeza, Kigali. Find a space that suits your
+            Discover hotel rooms in
+            Kigali. Find a space that suits your
             next visit to Rwanda.
           </p>
 
@@ -104,7 +99,7 @@ export default function Footer({ showBanner = true }: { showBanner?: boolean }) 
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-[#D5BF98] transition-colors hover:text-white"
+                  className="text-sm text-[#E8E085] transition-colors hover:text-white"
                 >
                   {item.name}
                 </a>
@@ -116,7 +111,7 @@ export default function Footer({ showBanner = true }: { showBanner?: boolean }) 
         {/* QUICK LINKS */}
 
         <div>
-          <h3 className="mb-7 text-[28px] font-medium text-[#D5BF98]">
+          <h3 className="mb-7 text-[28px] font-medium text-[#E8E085]">
             Quick Links
           </h3>
 
@@ -125,7 +120,7 @@ export default function Footer({ showBanner = true }: { showBanner?: boolean }) 
               <a
                 key={item.name}
                 href={item.href}
-                className="w-fit text-[15px] font-light text-white/75 transition-all duration-300 hover:translate-x-1 hover:text-[#D5BF98]"
+                className="w-fit text-[15px] font-light text-white/75 transition-all duration-300 hover:translate-x-1 hover:text-[#E8E085]"
               >
                 {item.name}
               </a>
@@ -133,21 +128,21 @@ export default function Footer({ showBanner = true }: { showBanner?: boolean }) 
           </nav>
         </div>
 
-        {/* APARTMENTS */}
+        {/* ROOMS */}
 
         <div>
-          <h3 className="mb-7 text-[28px] font-medium text-[#D5BF98]">
-            Our Apartments
+          <h3 className="mb-7 text-[28px] font-medium text-[#E8E085]">
+            Our Rooms
           </h3>
 
           <div className="flex flex-col gap-4">
-            {apartments.map((apartment) => (
+            {rooms.map((room) => (
               <a
-                key={apartment.id}
-                href={apartmentHref(apartment.name)}
-                className="w-fit text-[15px] font-light text-white/75 transition-all duration-300 hover:translate-x-1 hover:text-[#D5BF98]"
+                key={room.id}
+                href={roomHref(room.name)}
+                className="w-fit text-[15px] font-light text-white/75 transition-all duration-300 hover:translate-x-1 hover:text-[#E8E085]"
               >
-                {apartment.name}
+                {room.name}
               </a>
             ))}
           </div>
@@ -156,7 +151,7 @@ export default function Footer({ showBanner = true }: { showBanner?: boolean }) 
         {/* CONTACT INFORMATION */}
 
         <div>
-          <h3 className="mb-7 text-[28px] font-medium text-[#D5BF98]">
+          <h3 className="mb-7 text-[28px] font-medium text-[#E8E085]">
             Contact Us
           </h3>
 
@@ -168,7 +163,7 @@ export default function Footer({ showBanner = true }: { showBanner?: boolean }) 
               <MapPin
                 size={20}
                 strokeWidth={1.5}
-                className="mt-1 shrink-0 text-[#D5BF98]"
+                className="mt-1 shrink-0 text-[#E8E085]"
               />
 
               {contact.address || contact.location}
@@ -182,7 +177,7 @@ export default function Footer({ showBanner = true }: { showBanner?: boolean }) 
                 <Phone
                   size={19}
                   strokeWidth={1.5}
-                  className="shrink-0 text-[#D5BF98]"
+                  className="shrink-0 text-[#E8E085]"
                 />
 
                 {contact.phone}
@@ -197,7 +192,7 @@ export default function Footer({ showBanner = true }: { showBanner?: boolean }) 
                 <Mail
                   size={19}
                   strokeWidth={1.5}
-                  className="mt-1 shrink-0 text-[#D5BF98]"
+                  className="mt-1 shrink-0 text-[#E8E085]"
                 />
 
                 {contact.email}
@@ -213,12 +208,12 @@ export default function Footer({ showBanner = true }: { showBanner?: boolean }) 
         <div className="mx-auto flex w-[90%] max-w-[1450px] flex-col items-center justify-between gap-4 py-7 text-center md:flex-row">
 
           <p className="text-[13px] font-light text-white/60">
-            © {year} 360 View Apartment Kabeza.
+            © {year} La Plume Hotel.
             All rights reserved.
           </p>
 
-          <p className="text-[11px] uppercase tracking-[3px] text-[#D5BF98]">
-            Kabeza · Kigali · Rwanda
+          <p className="text-[11px] uppercase tracking-[3px] text-[#E8E085]">
+            Kigali · Rwanda
           </p>
         </div>
       </div>

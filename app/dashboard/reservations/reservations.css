@@ -156,9 +156,9 @@
   }
   .rs-print {
     display: block;
-    color: #0b3553;
-    --av-gold: #99886c;
-    --av-navy: #0b3553;
+    color: #030164;
+    --av-gold: #363199;
+    --av-navy: #030164;
     overflow-wrap: anywhere;
   }
   .rs-print .rs-quote {

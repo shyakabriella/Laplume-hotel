@@ -1,6 +1,6 @@
 .crm {
   --rail: 260px;
-  color: #0b3553;
+  color: #030164;
 }
 .crm .mini {
   --rail: 76px;
@@ -68,7 +68,7 @@
   border-radius: 16px;
   background: white;
   border: 1px solid #e3e9ef;
-  box-shadow: 0 3px 10px #0b355305;
+  box-shadow: 0 3px 10px #03016405;
 }
 .crm .tool,
 .crm .action {
@@ -85,7 +85,7 @@
   background: #eef3f7;
 }
 .crm .action {
-  background: #0b3553;
+  background: #030164;
   color: white;
   padding: 0 18px;
 }

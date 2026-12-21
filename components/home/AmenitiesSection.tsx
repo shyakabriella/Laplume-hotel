@@ -26,7 +26,7 @@ export default function AmenitiesSection() {
 
       {/* Navy overlay */}
 
-      <div className="absolute inset-0 -z-20 bg-[#061F33]/90" />
+      <div className="absolute inset-0 -z-20 bg-[#030164]/90" />
 
       {/* Decorative background */}
 
@@ -37,7 +37,7 @@ export default function AmenitiesSection() {
             fontFamily: "Cormorant Garamond, serif",
           }}
         >
-          360°
+          La Plume Hotel
         </span>
       </div>
 
@@ -55,8 +55,8 @@ export default function AmenitiesSection() {
           <div className="mb-6 flex items-center justify-center gap-5">
             <span className="h-px w-12 bg-[#C6AF87]" />
 
-            <span className="text-[11px] uppercase tracking-[4px] text-[#D5BF98]">
-              360 View Apartment
+            <span className="text-[11px] uppercase tracking-[4px] text-[#E8E085]">
+              La Plume Hotel
             </span>
 
             <span className="h-px w-12 bg-[#C6AF87]" />
@@ -64,13 +64,13 @@ export default function AmenitiesSection() {
 
           <h2 className="text-[46px] font-medium leading-[1.1] md:text-6xl lg:text-[76px]">
             Facilities &amp;{" "}
-            <span className="italic text-[#D5BF98]">
+            <span className="italic text-[#E8E085]">
               Amenities
             </span>
           </h2>
 
           <p className="mx-auto mt-7 max-w-[620px] text-base font-light leading-8 text-white/75 lg:text-lg">
-            Find out which amenities are included with your preferred apartment in Kabeza, Kigali.
+            Find out which amenities are included with your preferred room in Kigali.
           </p>
         </motion.div>
 
@@ -94,13 +94,13 @@ export default function AmenitiesSection() {
                     duration: 0.6,
                     delay: (index % 4) * 0.1,
                   }}
-                  className="group relative flex min-h-[170px] flex-col items-center justify-center overflow-hidden border border-white/20 bg-white/[0.025] px-3 py-8 text-center backdrop-blur-sm transition-all duration-500 hover:border-[#C6AF87] hover:bg-[#99886C] lg:min-h-[220px]"
+                  className="group relative flex min-h-[170px] flex-col items-center justify-center overflow-hidden border border-white/20 bg-white/[0.025] px-3 py-8 text-center backdrop-blur-sm transition-all duration-500 hover:border-[#C6AF87] hover:bg-[#363199] lg:min-h-[220px]"
                 >
                   <div className="mb-6 transition-transform duration-500 group-hover:-translate-y-2">
                     <Icon
                       size={43}
                       strokeWidth={1.2}
-                      className="text-[#D5BF98] transition-colors duration-500 group-hover:text-white"
+                      className="text-[#E8E085] transition-colors duration-500 group-hover:text-white"
                     />
                   </div>
 
@@ -121,14 +121,14 @@ export default function AmenitiesSection() {
           </div>
         ) : (
           <div className="mx-auto max-w-2xl border border-white/20 bg-white/5 px-8 py-10 text-center">
-            <h3 className="text-3xl text-[#D5BF98]">
+            <h3 className="text-3xl text-[#E8E085]">
               Planning Your Stay?
             </h3>
 
             <p className="mt-4 font-light leading-7 text-white/80">
               Please inquire about the facilities and
               amenities available for your preferred
-              apartment.
+              room.
             </p>
           </div>
         )}
@@ -144,15 +144,15 @@ export default function AmenitiesSection() {
         >
           <a
             href="/amenities/"
-            className="inline-flex items-center gap-5 bg-[#D5BF98] px-7 py-5 text-[11px] font-medium uppercase tracking-[2px] text-[#061F33] transition-colors hover:bg-white"
+            className="inline-flex items-center gap-5 bg-[#E8E085] px-7 py-5 text-[11px] font-medium uppercase tracking-[2px] text-[#030164] transition-colors hover:bg-white"
           >
             View Amenities <ArrowUpRight size={19} strokeWidth={1.5} />
           </a>
           <a
-            href="/apartments/"
-            className="group inline-flex items-center gap-6 border border-[#D5BF98] px-6 py-5 text-[11px] font-medium uppercase tracking-[3px] text-[#D5BF98] transition-all duration-500 hover:bg-[#D5BF98] hover:text-[#0B3553]"
+            href="/rooms/"
+            className="group inline-flex items-center gap-6 border border-[#E8E085] px-6 py-5 text-[11px] font-medium uppercase tracking-[3px] text-[#E8E085] transition-all duration-500 hover:bg-[#E8E085] hover:text-[#030164]"
           >
-            Explore Apartments
+            Explore Rooms
 
             <ArrowUpRight
               size={19}

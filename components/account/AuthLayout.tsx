@@ -11,7 +11,7 @@ export default function AuthLayout({
 }) {
   return (
     <main className="grid min-h-svh bg-[#FAF9F6] md:grid-cols-[45%_55%] lg:grid-cols-[52%_48%]">
-      <div className="relative isolate flex min-h-44 flex-col justify-between overflow-hidden bg-[#061F33] p-6 text-white sm:p-10 md:min-h-svh lg:p-14">
+      <div className="relative isolate flex min-h-44 flex-col justify-between overflow-hidden bg-[#030164] p-6 text-white sm:p-10 md:min-h-svh lg:p-14">
         <Image
           fill
           src="/images/hero/hero1.jpg"
@@ -19,7 +19,7 @@ export default function AuthLayout({
           fetchPriority="high"
           className="absolute inset-0 -z-20 size-full object-cover object-[55%_center]"
         />
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#061F33]/90 via-[#061F33]/10 to-[#061F33]/55" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#030164]/90 via-[#030164]/10 to-[#030164]/55" />
         <Link
           href="/"
           className="flex min-h-11 w-fit items-center gap-3 text-sm underline-offset-4 hover:underline"
@@ -27,11 +27,11 @@ export default function AuthLayout({
           <ArrowLeft size={18} /> Back to home
         </Link>
         <div className="pb-3 md:pb-10">
-          <p className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[.22em] text-[#F1DCB6] lg:text-xs">
+          <p className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[.22em] text-[#E8E085] lg:text-xs">
             <MapPin size={16} /> {contact.location}
           </p>
           <p className="mt-6 hidden text-[clamp(3.5rem,5.5vw,7rem)] leading-none [font-family:'Cormorant_Garamond',Georgia,serif] md:block">
-            360 View <em className="block text-[#D5BF98]">Apartment</em>
+            La Plume <em className="block text-[#E8E085]">Hotel</em>
           </p>
         </div>
         <small className="absolute right-4 bottom-2 text-[10px] text-white/80">
@@ -47,7 +47,7 @@ export default function AuthLayout({
             <Image
               width={176}
               height={96}
-              src="/images/brand/logo.png"
+              src="/images/brand/plume.svg"
               alt={contact.fullName}
               className="h-20 w-36 object-cover md:h-24 md:w-44"
             />

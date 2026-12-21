@@ -54,7 +54,7 @@ export default function Desk({ view, title }: { view: string; title: string }) {
   async function clean(id: string, number: string) {
     if (
       !confirm(
-        "Confirm apartment " + number + " has been cleaned and inspected?",
+        "Confirm room " + number + " has been cleaned and inspected?",
       )
     )
       return;
@@ -91,7 +91,7 @@ export default function Desk({ view, title }: { view: string; title: string }) {
       path: "arrivals",
     },
     {
-      title: "Occupied apartments",
+      title: "Occupied rooms",
       icon: BedDouble,
       count: active.length,
       path: "in-house",
@@ -149,7 +149,7 @@ export default function Desk({ view, title }: { view: string; title: string }) {
       <header className="av-heading">
         <div>
           <h1>{title}</h1>
-          <p>360 View Apartment Kabeza · {formatDate(today)} · Kigali</p>
+          <p>La Plume Hotel · {formatDate(today)} · Kigali</p>
         </div>
         {rights.includes("apartment-reservations.create") && (
           <Link
@@ -187,7 +187,7 @@ export default function Desk({ view, title }: { view: string; title: string }) {
       </div>
       {active.some((r) => r.overdue) && (
         <p className="av-alert av-error">
-          Overdue apartments ·{" "}
+          Overdue rooms ·{" "}
           {active
             .filter((r) => r.overdue)
             .map((r) => r.unit_number)
@@ -197,7 +197,7 @@ export default function Desk({ view, title }: { view: string; title: string }) {
       {(!view || cleaning.length > 0) && (
         <section className="av-panel">
           <div className="av-toolbar">
-            <strong>Apartment readiness</strong>
+            <strong>Room readiness</strong>
             <div className="av-toolbar-group">
               {units
                 .filter((u) => !view || u.status === "cleaning")
@@ -246,13 +246,13 @@ export default function Desk({ view, title }: { view: string; title: string }) {
           <select
             className="av-input"
             value={unit}
-            aria-label="Apartment"
+            aria-label="Room"
             onChange={(e) => {
               select(e.target.value);
               go(1);
             }}
           >
-            <option value="">All apartments</option>
+            <option value="">All rooms</option>
             {units.map((u) => (
               <option key={u.id} value={u.id}>
                 {u.number}
@@ -289,7 +289,7 @@ export default function Desk({ view, title }: { view: string; title: string }) {
           <table className="rate-table">
             <thead>
               <tr>
-                {["Guest", "Apartment", "Arrival", "Departure", "Actions"].map(
+                {["Guest", "Room", "Arrival", "Departure", "Actions"].map(
                   (h) => (
                     <th key={h}>{h}</th>
                   ),

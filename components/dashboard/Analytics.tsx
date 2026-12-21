@@ -13,9 +13,9 @@ import {
 } from "recharts";
 import { useDashboard } from "@/lib/dashboard/api";
 import { Skeleton, ErrorState, Empty } from "./Shared";
-const navy = "#0B3553",
-  gold = "#99886C",
-  red = "#D93B25";
+const navy = "#030164",
+  gold = "#363199",
+  red = "#2D7495";
 const series = { businesses: navy, locations: gold, users: red };
 function Growth() {
   const [months, set] = useState(12);

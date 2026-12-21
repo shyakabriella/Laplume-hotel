@@ -21,10 +21,10 @@ export default function AboutStory() {
           <h2>A Place to <em className="block">Feel at Home</em></h2>
           <div className="copy my-8 space-y-5">
             <p>At {contact.name} in {contact.location}, we believe a good stay leaves room for the little routines that make a place feel familiar.</p>
-            <p>Our apartments range from one to five bedrooms. Individuals and couples can settle into a quiet space of their own, while families and groups have room to spend time together.</p>
+            <p>Our hotel is at {contact.address}, near {contact.landmarks}. Whether you’re visiting alone or with family, let us know what you need for your stay.</p>
             <p>Take your time over breakfast, head out to explore Kigali and come back to unwind. How you spend the day is up to you.</p>
           </div>
-          <Action href="/apartments/">Explore Our Apartments</Action>
+          <Action href="/rooms/">Explore Our Rooms</Action>
         </Reveal>
       </div>
     </section>

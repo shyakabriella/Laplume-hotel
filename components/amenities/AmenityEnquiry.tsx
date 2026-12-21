@@ -2,25 +2,25 @@
 
 import { useRef, useState } from "react";
 import { Copy, Check } from "lucide-react";
-import apartments from "@/content/apartments.json";
+import rooms from "@/content/rooms.json";
 import contact from "@/content/contact.json";
 
 const topics = [
-  ["Internet access", "Is internet access available in the apartment?"],
+  ["Internet access", "Is internet access available in the room?"],
   ["Cooking & dining", "What cooking equipment and dining utensils are provided?"],
   ["Parking & arrival", "Where can I park, and how do I arrange my arrival?"],
   ["Laundry & cleaning", "What laundry and cleaning options are available?"],
-  ["Step-free access", "Is there a step-free route from the entrance to the apartment?"],
+  ["Step-free access", "Is there a step-free route from the entrance to the room?"],
 ];
 
 export default function AmenityEnquiry() {
-  const [apartment, setApartment] = useState("");
+  const [room, setRoom] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
   const [status, setStatus] = useState("");
   const preview = useRef<HTMLTextAreaElement>(null);
   const message = [
     `Hello ${contact.name},`,
-    `I’m interested in ${apartment ? "the " + apartment : "a stay in Kabeza"}. Could you confirm which amenities are included and whether any cost extra?`,
+    `I’m interested in ${room ? room === "Rooms for groups" ? "rooms for a group" : "a " + room.toLowerCase() : "a stay in Kigali"}. Could you confirm which amenities are included and whether any cost extra?`,
     ...selected,
     "Thank you.",
   ].join("\n\n");
@@ -39,12 +39,12 @@ export default function AmenityEnquiry() {
   return (
     <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-[8%]">
       <div>
-        <label htmlFor="apartment" className="font-medium">Preferred apartment</label>
-        <select id="apartment" value={apartment}
-          onChange={event => { setApartment(event.target.value); setStatus(""); }}
+        <label htmlFor="room" className="font-medium">Preferred room</label>
+        <select id="room" value={room}
+          onChange={event => { setRoom(event.target.value); setStatus(""); }}
           className="mt-3 block w-full min-w-0 border border-gold bg-white p-4">
           <option value="">Still deciding</option>
-          {apartments.map(item => <option key={item.id}>{item.name}</option>)}
+          {rooms.map(item => <option key={item.id}>{item.name}</option>)}
         </select>
         <fieldset className="mt-8">
           <legend className="mb-3 font-medium">Questions to include</legend>
@@ -61,8 +61,8 @@ export default function AmenityEnquiry() {
           ))}
         </fieldset>
       </div>
-      <div className="min-w-0 bg-[#061F33] p-5 text-white sm:p-10">
-        <label htmlFor="message" className="text-xs uppercase tracking-[.2em] text-[#D5BF98]">Your message</label>
+      <div className="min-w-0 bg-[#030164] p-5 text-white sm:p-10">
+        <label htmlFor="message" className="text-xs uppercase tracking-[.2em] text-[#E8E085]">Your message</label>
         <textarea ref={preview} id="message" readOnly value={message} rows={9}
           className="my-5 block w-full resize-y border-y border-white/25 py-4 text-base leading-7" />
         <button type="button" onClick={copyMessage} className="stay-action white">

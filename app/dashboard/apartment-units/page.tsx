@@ -83,7 +83,7 @@ export default function ApartmentUnitsPage() {
         setPermissions(rights);
 
         if (!rights.includes("apartment-units.view")) {
-          throw Error("You do not have access to apartment units.");
+          throw Error("You do not have access to rooms.");
         }
 
         const query = new URLSearchParams({
@@ -214,7 +214,7 @@ export default function ApartmentUnitsPage() {
         );
       } else if (name === "archive") {
         if (!window.confirm(
-          `Archive apartment unit ${unit.unit_number}?`
+          `Archive room ${unit.unit_number}?`
         )) return;
 
         await api(base, "DELETE");
@@ -237,7 +237,7 @@ export default function ApartmentUnitsPage() {
         await api(`${base}/${name}`, "PATCH", form);
       }
 
-      saved("Apartment unit updated successfully.");
+      saved("Room updated successfully.");
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -293,18 +293,18 @@ export default function ApartmentUnitsPage() {
 
         <div>
           <h1 className="text-2xl font-semibold">
-            Apartment Units
+            Rooms
           </h1>
 
           <p className="mt-1 text-sm text-slate-500">
-            Manage physical apartment units at 360 View Apartment Kabeza.
+            Manage physical rooms at La Plume Hotel.
           </p>
         </div>
 
         <div className="flex gap-3">
           <button
             className="unit-secondary"
-            aria-label="Refresh apartment units"
+            aria-label="Refresh rooms"
             onClick={() => refresh((value) => value + 1)}
           >
             <RefreshCw
@@ -401,7 +401,7 @@ export default function ApartmentUnitsPage() {
           </label>
 
           <label>
-            Apartment Category
+            Room Category
             <select
               value={category}
               onChange={(event) => {
@@ -484,8 +484,8 @@ export default function ApartmentUnitsPage() {
         <div className="flex items-center justify-between p-6">
           <h2 className="text-lg font-semibold">
             {archived
-              ? "Archived Apartments"
-              : "Registered Apartments"}
+              ? "Archived Rooms"
+              : "Registered Rooms"}
           </h2>
 
           <span className="rounded-full bg-slate-100 px-4 py-2 text-xs">
@@ -525,7 +525,7 @@ export default function ApartmentUnitsPage() {
 
                     <td>
                       <div className="flex items-center gap-3">
-                        <div className="rounded-xl bg-[#0B3553]/10 p-3">
+                        <div className="rounded-xl bg-[#030164]/10 p-3">
                           <Building2 size={21} />
                         </div>
 
@@ -664,7 +664,7 @@ export default function ApartmentUnitsPage() {
           </div>
         ) : !error ? (
           <div className="border-t border-slate-100 px-6 py-20 text-center">
-            <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#0B3553]/5">
+            <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#030164]/5">
               <Building2
                 size={38}
                 strokeWidth={1.4}
@@ -674,13 +674,13 @@ export default function ApartmentUnitsPage() {
             <h3 className="text-xl font-semibold">
               {archived
                 ? "No archived units"
-                : "No apartment units found"}
+                : "No rooms found"}
             </h3>
 
             <p className="mt-3 text-sm text-slate-500">
               {archived
                 ? "Archived units will appear here."
-                : "Register a physical apartment unit or adjust your filters."}
+                : "Register a physical room or adjust your filters."}
             </p>
 
             {!archived && can("create") && (

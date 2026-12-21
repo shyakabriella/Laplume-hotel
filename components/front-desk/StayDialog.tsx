@@ -17,7 +17,7 @@ const titles = {
   arrival: "Check-in",
   checkout: "Check-out",
   extend: "Extend stay",
-  transfer: "Transfer apartment",
+  transfer: "Transfer room",
   guests: "Additional guests",
   charges: "Approve charge",
   history: "Stay timeline",
@@ -26,17 +26,17 @@ type Mode = keyof typeof titles;
 function Summary({ r, s }: { r: Row; s: Stay }) {
   return (
     <section className="grid gap-3">
-      <header className="flex items-center gap-4 border-b border-[#99886c] pb-4">
-        <img src="/images/brand/logo.png" width="58" height="58" alt="" />
+      <header className="flex items-center gap-4 border-b border-[#363199] pb-4">
+        <img src="/images/brand/plume.svg" width="58" height="58" alt="" />
         <div>
-          <strong>360 View Apartment Kabeza</strong>
+          <strong>La Plume Hotel</strong>
           <h2 className="text-xl">
             {s.inspection ? "Checkout confirmation" : "Guest registration"}
           </h2>
         </div>
       </header>
       <p>
-        {r.reference} · Apartment {r.unit_number}
+        {r.reference} · Room {r.unit_number}
       </p>
       <strong>{r.guest_name}</strong>
       <p>{r.companions.join(", ")}</p>
@@ -83,7 +83,7 @@ function Summary({ r, s }: { r: Row; s: Stay }) {
         {amount(r.currency, s.reservation_minor)}
       </p>
       <p>
-        Original apartment rate before booking adjustments ·{" "}
+        Original room rate before booking adjustments ·{" "}
         {amount(r.currency, s.room_minor)}
       </p>
       {s.extensions.map((x, i) => (
@@ -222,7 +222,7 @@ export default function StayDialog({
         "POST",
         body,
       );
-      saved(titles[mode] + " saved for apartment " + r.unit_number + ".");
+      saved(titles[mode] + " saved for room " + r.unit_number + ".");
     } catch (e) {
       fail(failure(e));
       lock(false);
@@ -249,7 +249,7 @@ export default function StayDialog({
       <div className="grid gap-4 p-5">
         <div>
           <strong>
-            {r.guest_name} · Apartment {r.unit_number}
+            {r.guest_name} · Room {r.unit_number}
           </strong>
           <p>{r.reference}</p>
           <p>
@@ -388,7 +388,7 @@ export default function StayDialog({
                     ? "Review and confirm"
                     : arrival
                       ? "Identity and guests"
-                      : "Apartment inspection"}
+                      : "Room inspection"}
                 </strong>
               )}
               {arrival && (
@@ -445,7 +445,7 @@ export default function StayDialog({
                       </select>
                     </label>
                     <label>
-                      Apartment condition
+                      Room condition
                       <textarea required name="condition" />
                     </label>
                     <label>
@@ -481,7 +481,7 @@ export default function StayDialog({
                           name="assignment_confirmed"
                           type="checkbox"
                         />
-                        Confirm apartment {r.unit_number}
+                        Confirm room {r.unit_number}
                       </label>
                     </>
                   )}
@@ -496,9 +496,9 @@ export default function StayDialog({
                   )}
                   {mode === "transfer" && (
                     <label>
-                      Destination apartment
+                      Destination room
                       <select name="unit_id" required defaultValue="">
-                        <option value="">Choose apartment</option>
+                        <option value="">Choose room</option>
                         {c.units
                           .filter(
                             (u) => u.status === "active" && u.id !== r.unit_id,
@@ -572,7 +572,7 @@ export default function StayDialog({
                   {checkout && (
                     <label className="fd-check">
                       <input type="checkbox" required name="confirmed" />
-                      Confirm departure and mark this apartment awaiting
+                      Confirm departure and mark this room awaiting
                       cleaning
                     </label>
                   )}

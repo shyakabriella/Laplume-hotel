@@ -158,7 +158,7 @@ export default function Reservations({ view }: { view: View }) {
               Open Front Desk
             </Link>
           )}
-          <p>360 View Apartment Kabeza · 360-KABEZA · Kigali</p>
+          <p>La Plume Hotel · Kigali</p>
         </div>
         <div className="av-toolbar-group">
           <Link
@@ -205,7 +205,7 @@ export default function Reservations({ view }: { view: View }) {
           <input
             type="search"
             aria-label="Search reservations"
-            placeholder="Guest, reference or apartment"
+            placeholder="Guest, reference or room"
             {...bind("search")}
           />
           {view === "all" && (
@@ -273,7 +273,7 @@ export default function Reservations({ view }: { view: View }) {
                 <tr>
                   {[
                     "Guest and reference",
-                    "Apartments",
+                    "Rooms",
                     "Stay",
                     "Status",
                     "Charges",

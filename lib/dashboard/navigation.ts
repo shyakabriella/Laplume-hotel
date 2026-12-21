@@ -114,16 +114,16 @@ export const navigation: Group[] = [
     ],
   },
   {
-    title: "Apartments",
+    title: "Rooms",
     icon: Building2,
     items: [
       {
-        label: "Apartment Categories",
+        label: "Room Categories",
         enabled: true,
         href: "/dashboard/apartment-categories/",
       },
       {
-        label: "Apartment Units",
+        label: "Rooms",
         enabled: true,
         href: "/dashboard/apartment-units/",
       },
@@ -158,7 +158,7 @@ export const navigation: Group[] = [
   future("Website Management", Globe, [
     "Homepage",
     "About Us",
-    "Apartments",
+    "Rooms",
     "Amenities",
     "Gallery",
     "Contact Information",

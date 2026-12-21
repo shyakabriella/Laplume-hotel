@@ -9,7 +9,7 @@ import "../about/about.css";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Browse sample photographs of living rooms, bedrooms and interiors while planning your stay at 360 View Apartment in Kabeza, Kigali.",
+  description: "Browse sample photographs of living rooms, bedrooms and interiors while planning your stay at La Plume Hotel in Kigali.",
 };
 
 export default function GalleryPage() {
@@ -19,7 +19,7 @@ export default function GalleryPage() {
       <main className="about-page">
         <PageHero
           title="Gallery"
-          eyebrow="360 View Apartment"
+          eyebrow="La Plume Hotel"
           subtitle="Explore living rooms, bedrooms and the details in between."
           image="/images/about/about1.jpg"
           breadcrumbLabel="Gallery"
@@ -33,20 +33,20 @@ export default function GalleryPage() {
                 <h2>A look <em>inside</em></h2>
               </div>
               <p className="max-w-sm text-sm leading-6 text-slate-600">
-                These sample photographs illustrate interior styles. They do not show the actual apartments in Kabeza.
+                These sample photographs illustrate interior styles. They do not show the actual rooms in Kigali.
               </p>
             </Reveal>
             <PhotoCollection />
           </div>
         </section>
-        <section className="inverse bg-[#0B3553] text-center text-white">
+        <section className="inverse bg-[#030164] text-center text-white">
           <Reveal className="wrap">
             <p className="eyebrow">Your stay in Kigali</p>
             <h2>Find a space <em>of your own</em></h2>
             <p className="mx-auto mt-5 mb-8 max-w-md text-lg text-balance">
-              Explore our one to five-bedroom apartments in Kabeza.
+              Explore our hotel rooms in Kigali.
             </p>
-            <Action href="/apartments/" variant="white">Explore Apartments</Action>
+            <Action href="/rooms/" variant="white">Explore Rooms</Action>
           </Reveal>
         </section>
       </main>

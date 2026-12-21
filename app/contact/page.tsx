@@ -10,7 +10,7 @@ import "../about/about.css";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Find 360 View Apartment in Kabeza, Kigali, Rwanda. Explore the neighborhood and prepare an enquiry about apartment availability, rates and directions.",
+  description: "Find La Plume Hotel in Kigali, Rwanda. Explore the neighborhood and prepare an enquiry about room availability, rates and directions.",
 };
 
 export default function ContactPage() {
@@ -20,8 +20,8 @@ export default function ContactPage() {
       <main className="about-page">
         <PageHero
           title="Contact Us"
-          eyebrow="360 View Apartment"
-          subtitle="Find us in Kabeza and plan your stay in Kigali."
+          eyebrow="La Plume Hotel"
+          subtitle="Find La Plume Hotel at 4 KG 621 St, Kigali."
           image="/images/hero/hero2.jpg"
           breadcrumbLabel="Contact Us"
           scrollTarget="#contact"
@@ -32,18 +32,18 @@ export default function ContactPage() {
             <p className="eyebrow">Stay enquiries</p>
             <h2>Tell us about <em>your plans</em></h2>
             <p className="copy mt-5 max-w-2xl">
-              Choose an apartment, add your dates if you know them and include any questions.
-              Preparing a message does not reserve an apartment.
+              Choose a room, add your dates if you know them and include any questions.
+              Preparing a message does not reserve a room.
             </p>
             <StayEnquiry />
           </div>
         </section>
-        <section className="inverse relative isolate bg-[#061F33] text-center text-white">
+        <section className="inverse relative isolate bg-[#030164] text-center text-white">
           <img src="/images/hero/hero1.jpg" alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover opacity-30" />
           <div className="wrap">
             <p className="eyebrow">Our collection</p>
             <h2 className="mb-8">Still <em>deciding?</em></h2>
-            <Action href="/apartments/" variant="white">Explore Apartments</Action>
+            <Action href="/rooms/" variant="white">Explore Rooms</Action>
           </div>
         </section>
       </main>

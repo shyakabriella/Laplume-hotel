@@ -42,25 +42,25 @@ export default function GallerySection() {
           className="mb-12 text-center"
         >
           <div className="mb-6 flex items-center justify-center gap-4">
-            <span className="h-px w-12 bg-[#99886C]" />
+            <span className="h-px w-12 bg-[#363199]" />
 
-            <span className="text-[11px] font-medium uppercase tracking-[4px] text-[#99886C]">
+            <span className="text-[11px] font-medium uppercase tracking-[4px] text-[#363199]">
               Photo Gallery
             </span>
 
-            <span className="h-px w-12 bg-[#99886C]" />
+            <span className="h-px w-12 bg-[#363199]" />
           </div>
 
-          <h2 className="text-[46px] font-medium leading-[1.05] text-[#0B3553] md:text-6xl lg:text-[76px]">
+          <h2 className="text-[46px] font-medium leading-[1.05] text-[#030164] md:text-6xl lg:text-[76px]">
             A Glimpse{" "}
-            <span className="italic text-[#99886C]">
+            <span className="italic text-[#363199]">
               Inside
             </span>
           </h2>
 
           <p className="mx-auto mt-6 max-w-xl text-base font-light leading-8 text-[#606060]">
             Explore the living spaces, bedrooms and interior
-            details of apartment living.
+            details of hotel interiors.
           </p>
 
           <p className="mt-3 text-xs text-[#76664F]">
@@ -79,8 +79,8 @@ export default function GallerySection() {
               onClick={() => setCategory(item)}
               className={`border px-5 py-3 text-[11px] font-medium uppercase tracking-[1.5px] transition-all duration-300 md:px-8 md:py-4 ${
                 category === item
-                  ? "border-[#0B3553] bg-[#0B3553] text-white"
-                  : "border-[#99886C]/40 bg-transparent text-[#0B3553] hover:border-[#99886C] hover:bg-[#99886C] hover:text-white"
+                  ? "border-[#030164] bg-[#030164] text-white"
+                  : "border-[#363199]/40 bg-transparent text-[#030164] hover:border-[#363199] hover:bg-[#363199] hover:text-white"
               }`}
             >
               {item}
@@ -126,7 +126,7 @@ export default function GallerySection() {
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
 
-                <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-black/10 text-white backdrop-blur-sm transition-all duration-500 group-hover:bg-white group-hover:text-[#0B3553]">
+                <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-black/10 text-white backdrop-blur-sm transition-all duration-500 group-hover:bg-white group-hover:text-[#030164]">
                   <Expand size={17} strokeWidth={1.5} />
                 </div>
 
@@ -155,8 +155,8 @@ export default function GallerySection() {
 
         {/* GALLERY FOOTER */}
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-[#99886C]/25 pt-6">
-          <span className="text-[11px] uppercase tracking-[2px] text-[#99886C]">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-[#363199]/25 pt-6">
+          <span className="text-[11px] uppercase tracking-[2px] text-[#363199]">
             {String(photos.length).padStart(2, "0")} {photos.length === 1 ? "Photo" : "Photos"}
           </span>
 
@@ -168,7 +168,7 @@ export default function GallerySection() {
             type="button"
             onClick={() => setSelected(0)}
             disabled={!photos.length}
-            className="group flex items-center gap-4 text-xs font-medium uppercase tracking-[2px] text-[#0B3553] transition-colors hover:text-[#99886C]"
+            className="group flex items-center gap-4 text-xs font-medium uppercase tracking-[2px] text-[#030164] transition-colors hover:text-[#363199]"
           >
             Open Gallery
 

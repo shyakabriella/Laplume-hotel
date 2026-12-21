@@ -133,7 +133,7 @@ export default function BlockDialog({
         {block && (
           <div className="min-w-0">
             <strong>
-              Apartment {block.unit.unit_number} · {block.title}
+              Room {block.unit.unit_number} · {block.title}
               {block.maintenance_reference && (
                 <a className="block underline" href="/dashboard/maintenance/">
                   Manage {block.maintenance_reference} in Maintenance
@@ -257,14 +257,14 @@ export default function BlockDialog({
               <>
                 {!id && (
                   <label>
-                    Apartment
+                    Room
                     <select
                       className="av-input"
                       name="unit_public_id"
                       required
                       defaultValue={unit || ""}
                     >
-                      <option value="">Select apartment</option>
+                      <option value="">Select room</option>
                       {units.map((u) => (
                         <option key={u.public_id} value={u.public_id}>
                           {u.unit_number} · {u.category.name || u.unit_code}

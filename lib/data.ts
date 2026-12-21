@@ -1,7 +1,7 @@
 export const site = {
-  name: "360 View Apartment",
-  fullName: "360 View Apartment Kabeza",
-  location: "Kabeza, Kigali, Rwanda",
+  name: "La Plume Hotel",
+  fullName: "La Plume Hotel",
+  location: "Kigali, Rwanda",
 
   phone: "",
   email: "",
@@ -13,7 +13,7 @@ export const site = {
 export const navigation = [
   { name: "Home", href: "#home" },
   { name: "About Us", href: "#about" },
-  { name: "Apartments", href: "#apartments" },
+  { name: "Rooms", href: "#rooms" },
   { name: "Gallery", href: "#gallery" },
   { name: "Contact", href: "#contact" },
 ];

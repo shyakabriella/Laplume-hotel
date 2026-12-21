@@ -3,20 +3,20 @@ import contact from "@/content/contact.json";
 import { Action, Reveal } from "./Motion";
 
 export default function AboutLocation() {
-  const query = encodeURIComponent(contact.location);
-  const label = contact.mapEmbed ? contact.name : "Kabeza neighborhood map";
+  const query = encodeURIComponent(contact.address);
+  const label = contact.mapEmbed ? contact.name : "La Plume Hotel location";
 
   return (
     <section className="bg-[var(--paper)]">
       <div className="wrap grid items-center gap-12 lg:grid-cols-[52%_1fr] lg:gap-[8%]">
         <Reveal className="lg:col-start-2">
           <p className="eyebrow">Our Location</p>
-          <h2>Discover <em>Kabeza, Kigali</em></h2>
+          <h2>Discover <em>Kigali</em></h2>
           <p className="mt-7 flex items-center gap-3">
             <MapPin size={21} strokeWidth={1.5} className="text-gold" />
-            {contact.location}
+            {contact.address}
           </p>
-          <p className="copy my-7">Make Kabeza your starting point for a day in Kigali. Explore the neighborhood on the map and plan your route to the places you’d like to visit.</p>
+          <p className="copy my-7">La Plume Hotel is near {contact.landmarks}. The main hub is at {contact.hub}.</p>
           <Action href={contact.googleMaps || `https://www.google.com/maps/search/?api=1&query=${query}`}>Open Google Maps</Action>
         </Reveal>
         <figure className="lg:col-start-1 lg:row-start-1">

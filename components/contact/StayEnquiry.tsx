@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Copy, Mail, MessageCircle } from "lucide-react";
-import apartments from "@/content/apartments.json";
+import rooms from "@/content/rooms.json";
 import contact from "@/content/contact.json";
-import { apartmentSlug } from "@/lib/navigation";
+import { roomSlug } from "@/lib/navigation";
 
 const whatsapp = contact.whatsapp.replace(/\D/g, "");
 const field = "mt-2 block w-full min-w-0 rounded-none border border-gold/60 bg-white p-3 font-normal";
@@ -14,7 +14,7 @@ function formatDate(value: string) {
 }
 
 export default function StayEnquiry() {
-  const [apartment, setApartment] = useState("");
+  const [room, setRoom] = useState("");
   const [arrival, setArrival] = useState("");
   const [departure, setDeparture] = useState("");
   const [notes, setNotes] = useState("");
@@ -23,9 +23,9 @@ export default function StayEnquiry() {
   const preview = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    const slug = new URLSearchParams(window.location.search).get("apartment");
-    const match = apartments.find(item => apartmentSlug(item.name) === slug);
-    if (match) setApartment(match.name);
+    const slug = new URLSearchParams(window.location.search).get("room");
+    const match = rooms.find(item => roomSlug(item.name) === slug);
+    if (match) setRoom(match.name);
     setToday(new Date().toLocaleDateString("sv-SE", { timeZone: "Africa/Kigali" }));
   }, []);
 
@@ -37,7 +37,7 @@ export default function StayEnquiry() {
 
   const message = [
     `Hello ${contact.name},`,
-    `Could you confirm availability and rates for ${apartment ? "the " + apartment : "a stay in Kabeza"}?`,
+    `Could you confirm availability and rates for ${room ? room === "Rooms for groups" ? "rooms for a group" : "a " + room.toLowerCase() : "a stay in Kigali"}?`,
     [arrival && "Arrival: " + formatDate(arrival), departure && "Departure: " + formatDate(departure)].filter(Boolean).join("\n"),
     notes.trim(),
     "Thank you.",
@@ -59,10 +59,10 @@ export default function StayEnquiry() {
     <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-[7%]">
       <div className="min-w-0 space-y-6 font-medium" onChange={() => setStatus("")}>
         <label className="block">
-          Preferred apartment
-          <select className={field} value={apartment} onChange={e => setApartment(e.target.value)}>
+          Preferred room
+          <select className={field} value={room} onChange={e => setRoom(e.target.value)}>
             <option value="">Still deciding</option>
-            {apartments.map(item => <option key={item.id}>{item.name}</option>)}
+            {rooms.map(item => <option key={item.id}>{item.name}</option>)}
           </select>
         </label>
         <div className="grid gap-5 sm:grid-cols-2">
@@ -84,8 +84,8 @@ export default function StayEnquiry() {
             placeholder="What would you like to know before your visit?" />
         </label>
       </div>
-      <div className="min-w-0 bg-[#061F33] p-5 text-white sm:p-9">
-        <label htmlFor="draft" className="text-xs uppercase tracking-[.2em] text-[#D5BF98]">Your enquiry</label>
+      <div className="min-w-0 bg-[#030164] p-5 text-white sm:p-9">
+        <label htmlFor="draft" className="text-xs uppercase tracking-[.2em] text-[#E8E085]">Your enquiry</label>
         <textarea id="draft" ref={preview} rows={8} readOnly value={message}
           className="my-5 block w-full resize-y border-y border-white/25 py-4 leading-7" />
         <div className="flex flex-wrap items-center gap-4">
@@ -94,7 +94,7 @@ export default function StayEnquiry() {
             Copy message <Copy size={17} />
           </button>
           {!error && contact.email && (
-            <a className="stay-action outline" href={`mailto:${contact.email}?subject=Apartment%20enquiry&body=${encoded}`}>
+            <a className="stay-action outline" href={`mailto:${contact.email}?subject=Room%20enquiry&body=${encoded}`}>
               Open email <Mail size={17} />
             </a>
           )}

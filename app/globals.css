@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0b3553;
-  --color-gold: #99886c;
-  --color-accent: #d93b25;
-  --color-cream: #f8f6f2;
+  --color-primary: #030164;
+  --color-gold: #363199;
+  --color-accent: #2D7495;
+  --color-cream: #F7F8FC;
 }
 
 :root {
-  --primary: #0b3553;
-  --gold: #99886c;
-  --accent: #d93b25;
-  --cream: #f8f6f2;
+  --primary: #030164;
+  --gold: #363199;
+  --accent: #2D7495;
+  --cream: #F7F8FC;
 }
 
 * {

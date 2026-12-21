@@ -10,7 +10,7 @@ import "../about/about.css";
 
 export const metadata: Metadata = {
   title: "Amenities",
-  description: "Plan your stay at 360 View Apartment in Kabeza, Kigali. Check amenity information and prepare questions for your preferred apartment.",
+  description: "Plan your stay at La Plume Hotel in Kigali. Check amenity information and prepare questions for your preferred room.",
 };
 
 export default function AmenitiesPage() {
@@ -20,8 +20,8 @@ export default function AmenitiesPage() {
       <main className="about-page">
         <PageHero
           title="Amenities"
-          eyebrow="360 View Apartment"
-          subtitle="Plan the details of your stay in Kabeza, Kigali."
+          eyebrow="La Plume Hotel"
+          subtitle="Plan the details of your stay in Kigali."
           breadcrumbLabel="Amenities"
           image="/images/hero/hero1.jpg"
           scrollTarget="#facilities"
@@ -35,7 +35,7 @@ export default function AmenitiesPage() {
                 <h2>What’s <em>included?</em></h2>
                 <PublishedIntro />
                 <p className="copy mt-4 mb-8">
-                  Our photographs are examples. The furnishings and equipment shown may differ from those in your apartment.
+                  Our photographs are examples. The furnishings and equipment shown may differ from those in your room.
                 </p>
                 <Action href="#questions">Prepare your questions</Action>
               </Reveal>
@@ -43,7 +43,7 @@ export default function AmenitiesPage() {
                 <div className="absolute inset-0 translate-x-3 translate-y-3 border border-gold" />
                 <figure className="group relative aspect-[5/4] overflow-hidden">
                   <img src="/images/about/about2.jpg" alt="Sample living room with a wooden staircase and blue cushions" loading="lazy" className="size-full object-cover transition-transform duration-1000 motion-safe:group-hover:scale-105" />
-                  <figcaption className="absolute right-0 bottom-0 bg-[#061F33]/85 px-3 py-2 text-xs text-white">Sample photography</figcaption>
+                  <figcaption className="absolute right-0 bottom-0 bg-[#030164]/85 px-3 py-2 text-xs text-white">Sample photography</figcaption>
                 </figure>
               </Reveal>
             </div>
@@ -55,16 +55,16 @@ export default function AmenitiesPage() {
           <p className="eyebrow">Before you book</p>
           <h2>What matters <em>to you?</em></h2>
           <p className="copy mt-5 max-w-2xl">
-            Choose an apartment and the topics you’d like to ask about. Copy your message to use when you get in touch.
+            Choose a room and the topics you’d like to ask about. Copy your message to use when you get in touch.
           </p>
           <AmenityEnquiry />
         </section>
-        <section className="inverse relative isolate bg-[#061F33] text-center text-white">
+        <section className="inverse relative isolate bg-[#030164] text-center text-white">
           <img src="/images/hero/hero3.jpg" alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover opacity-30" />
           <Reveal className="wrap">
-            <p className="eyebrow">Stay in Kabeza</p>
-            <h2 className="mb-8">Find your <em>apartment</em></h2>
-            <Action href="/apartments/" variant="white">Explore Apartments</Action>
+            <p className="eyebrow">Stay in Kigali</p>
+            <h2 className="mb-8">Find your <em>room</em></h2>
+            <Action href="/rooms/" variant="white">Explore Rooms</Action>
           </Reveal>
         </section>
       </main>

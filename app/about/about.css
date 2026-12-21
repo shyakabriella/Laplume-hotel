@@ -1,7 +1,7 @@
 .about-page {
-  --brass: #796748;
-  --sand: #d5bf98;
-  --paper: #faf9f6;
+  --brass: #2D7495;
+  --sand: #E8E085;
+  --paper: #f7f8fc;
 }
 
 .about-page :focus-visible {
@@ -74,7 +74,7 @@
 .stay-action.navy { background: var(--primary); color: white; }
 .stay-action.white { background: white; color: var(--primary); }
 .stay-action.outline { border-color: white; }
-.stay-action:hover { background: var(--sand); color: #061f33; border-color: transparent; }
+.stay-action:hover { background: var(--sand); color: #030164; border-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   .about-page [style*="transform"] { transform: none !important; }

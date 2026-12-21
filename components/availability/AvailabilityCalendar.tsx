@@ -47,7 +47,7 @@ export default function AvailabilityCalendar({
       <div className="av-empty" role="status">
         <CalendarDays size={38} />
         <h3>Loading availability</h3>
-        <p>Preparing your apartment calendar.</p>
+        <p>Preparing your room calendar.</p>
       </div>
     );
   }
@@ -61,14 +61,14 @@ export default function AvailabilityCalendar({
 
         <h3>
           {filtered
-            ? "No matching apartments"
-            : "No apartment units registered"}
+            ? "No matching rooms"
+            : "No rooms registered"}
         </h3>
 
         <p>
           {filtered
-            ? "Try another apartment number or category."
-            : "Register your physical apartments to manage availability, maintenance and date restrictions."}
+            ? "Try another room number or category."
+            : "Register your physical rooms to manage availability, maintenance and date restrictions."}
         </p>
 
         {!filtered && (
@@ -77,7 +77,7 @@ export default function AvailabilityCalendar({
             className="av-button av-primary"
           >
             <Plus size={17} />
-            Manage Apartment Units
+            Manage Rooms
           </Link>
         )}
       </div>
@@ -92,7 +92,7 @@ export default function AvailabilityCalendar({
             <th className="av-unit-column">
               <div className="av-unit-heading">
                 <Building2 size={18} />
-                Apartment
+                Room
               </div>
             </th>
 
@@ -162,7 +162,7 @@ export default function AvailabilityCalendar({
                   canCreate && status === "available";
 
                 const description = [
-                  `Apartment ${unit.unit_number}`,
+                  `Room ${unit.unit_number}`,
                   formatDate(day),
                   statusLabels[status],
                   block?.title,

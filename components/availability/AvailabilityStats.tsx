@@ -22,10 +22,10 @@ export default function AvailabilityStats({
 }: Props) {
   const cards = [
     {
-      label: "Total Apartments",
+      label: "Total Rooms",
       value: statistics?.total_units,
       icon: Building2,
-      color: "#0B3553",
+      color: "#030164",
       background: "#EAF1F7",
     },
     {

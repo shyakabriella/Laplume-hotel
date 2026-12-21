@@ -11,7 +11,7 @@ export default function FloatingActions() {
   const whatsapp = contact.whatsapp.replace(/\D/g, "");
 
   const message = encodeURIComponent(
-    "Hello 360 View Apartment, I would like to know more about your apartments, availability and prices."
+    "Hello La Plume Hotel, I would like to know more about your rooms, availability and prices."
   );
 
   useEffect(() => {
@@ -50,7 +50,7 @@ export default function FloatingActions() {
                   : "smooth",
               })
             }
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-[#0B3553] text-white shadow-lg transition-colors hover:bg-[#99886C]"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-[#030164] text-white shadow-lg transition-colors hover:bg-[#363199]"
           >
             <ArrowUp size={21} strokeWidth={1.7} />
           </motion.button>
@@ -77,7 +77,7 @@ export default function FloatingActions() {
             className="relative"
           />
 
-          <span className="pointer-events-none absolute right-[125%] hidden whitespace-nowrap rounded-md bg-white px-5 py-3 text-sm text-[#0B3553] opacity-0 shadow-lg transition-opacity group-hover:opacity-100 md:block">
+          <span className="pointer-events-none absolute right-[125%] hidden whitespace-nowrap rounded-md bg-white px-5 py-3 text-sm text-[#030164] opacity-0 shadow-lg transition-opacity group-hover:opacity-100 md:block">
             Chat with us
           </span>
         </motion.a>

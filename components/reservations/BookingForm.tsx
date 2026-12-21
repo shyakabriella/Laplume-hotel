@@ -21,7 +21,7 @@ export function Breakdown({ quotes }: { quotes: StayQuote[] }) {
       {quotes.map((q) => (
         <details className="rs-quote" key={q.unit.public_id}>
           <summary>
-            Apartment {q.unit.unit_number} · {q.nights}{" "}
+            Room {q.unit.unit_number} · {q.nights}{" "}
             {q.nights === 1 ? "night" : "nights"} ·{" "}
             {amount(q.currency, q.total)}
           </summary>
@@ -200,7 +200,7 @@ export default function BookingForm({
   return (
     <form onSubmit={submit}>
       <ol className="rs-steps">
-        {["Stay and apartments", "Guest details", "Review charges"].map(
+        {["Stay and rooms", "Guest details", "Review charges"].map(
           (v, i) => (
             <li key={v} aria-current={step === i ? "step" : undefined}>
               {i + 1}. {v}
@@ -279,7 +279,7 @@ export default function BookingForm({
               />
             </label>
             <label className="col-span-full">
-              Apartment category
+              Room category
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
@@ -294,7 +294,7 @@ export default function BookingForm({
             </label>
           </div>
           <div className="my-3 flex items-center justify-between gap-2">
-            <strong>Select one or more apartments</strong>
+            <strong>Select one or more rooms</strong>
             <button
               className="av-button"
               type="button"
@@ -309,7 +309,7 @@ export default function BookingForm({
             <>
               {!options.length && (
                 <p>
-                  No eligible apartments for this stay. Try different dates or a
+                  No eligible rooms for this stay. Try different dates or a
                   configured rental period and currency.
                 </p>
               )}

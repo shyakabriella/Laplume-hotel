@@ -70,9 +70,9 @@ export default function Categories() {
     <div className="category space-y-5">
       <div className="flex gap-3 flex-wrap items-center justify-between">
         <div>
-          <h1 className="text-2xl">Apartment Categories</h1>
+          <h1 className="text-2xl">Room Categories</h1>
           <p className="text-slate-600">
-            Manage apartment categories, photographs and publication for 360 View Apartment Kabeza.
+            Manage room categories, photographs and publication for La Plume Hotel.
           </p>
         </div>
       </div>
@@ -81,7 +81,7 @@ export default function Categories() {
       ) : !properties ? (
         <Skeleton />
       ) : !hotel ? (
-        <Empty>360 View Apartment Kabeza is unavailable for this account.</Empty>
+        <Empty>La Plume Hotel is unavailable for this account.</Empty>
       ) : (
         <Workspace key={hotel} hotel={hotel} updated={updated} />
       )}
@@ -229,7 +229,7 @@ function Workspace({ hotel, updated }: { hotel: string; updated?: number }) {
   if (!allowed)
     return (
       <div className="panel">
-        Apartment category access is unavailable for this property. Check the
+        Room category access is unavailable for this property. Check the
         Module 07 migration and role permissions.
       </div>
     );
@@ -366,7 +366,7 @@ function Workspace({ hotel, updated }: { hotel: string; updated?: number }) {
               ? "No categories match these filters."
               : archived
                 ? "No archived categories."
-                : "No apartment categories yet."}
+                : "No room categories yet."}
           </Empty>
         ) : (
           <fieldset

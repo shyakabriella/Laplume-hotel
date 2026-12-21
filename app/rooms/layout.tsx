@@ -3,7 +3,7 @@ import Footer from "@/components/layout/Footer";
 import FloatingActions from "@/components/layout/FloatingActions";
 import "../about/about.css";
 
-export default function ApartmentLayout({ children }: { children: React.ReactNode }) {
+export default function RoomLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Header />

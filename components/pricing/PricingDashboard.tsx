@@ -87,7 +87,7 @@ export default function PricingDashboard() {
       count: active.filter((r) => !discount(r.kind)).length,
     },
     {
-      title: "Apartment overrides",
+      title: "Room overrides",
       icon: Building2,
       count: active.filter((r) => r.scope === "unit" && !discount(r.kind))
         .length,
@@ -117,7 +117,7 @@ export default function PricingDashboard() {
       <header className="av-heading">
         <div>
           <h1>Pricing &amp; Rates</h1>
-          <p>360 View Apartment Kabeza · 360-KABEZA</p>
+          <p>La Plume Hotel</p>
         </div>
         <div className="av-toolbar-group">
           {catalog && can("calculate") && (
@@ -198,12 +198,12 @@ export default function PricingDashboard() {
                 ))}
               </select>
               <select
-                aria-label="Apartment"
+                aria-label="Room"
                 className="av-input"
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
               >
-                <option value="">All apartments</option>
+                <option value="">All rooms</option>
                 {units.map((u) => (
                   <option key={u.public_id} value={u.public_id}>
                     {u.name}
@@ -243,7 +243,7 @@ export default function PricingDashboard() {
                 <p>
                   {rates.length
                     ? "Adjust the filters to see more rules."
-                    : "Add a rate for a category or apartment to start calculating prices."}
+                    : "Add a rate for a category or room to start calculating prices."}
                 </p>
               </div>
             ) : (
@@ -272,7 +272,7 @@ export default function PricingDashboard() {
                       <td>
                         {r.label}
                         <small>
-                          {r.scope === "unit" ? "Apartment" : "Category"}
+                          {r.scope === "unit" ? "Room" : "Category"}
                         </small>
                       </td>
                       <td>

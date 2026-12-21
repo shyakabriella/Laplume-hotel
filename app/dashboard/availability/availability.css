@@ -1,6 +1,6 @@
 .av-page {
-  --av-navy: #0b3553;
-  --av-gold: #99886c;
+  --av-navy: #030164;
+  --av-gold: #363199;
   --av-border: #e3e8ee;
   --av-muted: #64748b;
   color: var(--av-navy);
@@ -368,7 +368,7 @@
 
 .av-cell:focus-visible,
 .av-button:focus-visible {
-  outline: 3px solid #99886c;
+  outline: 3px solid #363199;
   outline-offset: 2px;
 }
 
@@ -543,4 +543,4 @@
 .av-reserved {background:#deebff;color:#153f79}
 .av-hold {background:#fff2cf;color:#704e00}
 .av-cell.av-reserved,.av-cell.av-hold {font-size:10px;opacity:1}
-.av-occupied{background:#0b3553;color:white;font-size:10px}
+.av-occupied{background:#030164;color:white;font-size:10px}

@@ -42,7 +42,7 @@ function Sidebar({
             path.includes("pricing-rates") ||
             path.includes("amenities") ||
             path.includes("maintenance")
-          ? "Apartments"
+          ? "Rooms"
           : "",
   );
   return (
@@ -52,13 +52,13 @@ function Sidebar({
           width={52}
           height={52}
           className="rounded-xl bg-cream p-1 object-contain size-[52px]"
-          src="/images/brand/logo.png"
-          alt="360"
+          src="/images/brand/plume.svg"
+          alt="La Plume Hotel"
         />
         <div className="caption font-semibold whitespace-nowrap">
-          360 View Apartment
+          La Plume Hotel
           <div className="text-xs uppercase tracking-[.25em] text-[#e0ccaa]">
-            Kabeza
+            Kigali
           </div>
         </div>
         {close && (
@@ -231,9 +231,9 @@ function Frame({ children }: { children: React.ReactNode }) {
           : path.includes("availability")
             ? "Availability"
             : path.includes("apartment-units")
-              ? "Apartment Units"
+              ? "Rooms"
               : path.includes("apartment-categories")
-                ? "Apartment Categories"
+                ? "Room Categories"
                 : accountLinks.find(
                     ([slug]) => path.split("/")[2] === slug,
                   )?.[1] || "Overview";
@@ -297,7 +297,7 @@ function Frame({ children }: { children: React.ReactNode }) {
                 : path.includes("pricing-rates") ||
                     path.includes("amenities") ||
                     path.includes("maintenance")
-                  ? "Apartments / "
+                  ? "Rooms / "
                   : ""}
               {title}
             </nav>
@@ -318,7 +318,7 @@ function Frame({ children }: { children: React.ReactNode }) {
           {children}
         </main>
         <footer className="text-center text-slate-600 p-5">
-          © {date(updated!, { year: "numeric" })} 360 View Apartment Kabeza
+          © {date(updated!, { year: "numeric" })} La Plume Hotel
         </footer>
       </div>
     </div>

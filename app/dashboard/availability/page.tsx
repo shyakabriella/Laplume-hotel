@@ -126,7 +126,7 @@ export default function AvailabilityPage() {
         <div>
           <h1>Availability</h1>
           <p>
-            Manage apartment availability and date restrictions. All dates use
+            Manage room availability and date restrictions. All dates use
             Kigali time.
           </p>
         </div>
@@ -205,8 +205,8 @@ export default function AvailabilityPage() {
               <input
                 className="av-input"
                 type="search"
-                aria-label="Search apartments"
-                placeholder="Search apartments"
+                aria-label="Search rooms"
+                placeholder="Search rooms"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />

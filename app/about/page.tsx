@@ -5,14 +5,14 @@ import FloatingActions from "@/components/layout/FloatingActions";
 import PageHero from "@/components/shared/PageHero";
 import AboutStory from "@/components/about/AboutStory";
 import AboutExperience from "@/components/about/AboutExperience";
-import ApartmentCollection from "@/components/about/ApartmentCollection";
+import RoomCollection from "@/components/about/RoomCollection";
 import AboutLocation from "@/components/about/AboutLocation";
 import AboutCTA from "@/components/about/AboutCTA";
 import "./about.css";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Discover 360 View Apartment in Kabeza, Kigali, Rwanda, offering one to five-bedroom apartments for individuals, families and groups.",
+  description: "Discover La Plume Hotel in Kigali, Rwanda, offering hotel rooms for individuals, families and groups.",
 };
 
 export default function AboutPage() {
@@ -22,7 +22,7 @@ export default function AboutPage() {
       <main className="about-page">
         <PageHero
           title="About Us"
-          eyebrow="Discover 360 View Apartment"
+          eyebrow="Discover La Plume Hotel"
           subtitle="Discover a place to settle in, unwind and experience Kigali at your own pace."
           image="/images/about/about1.jpg"
           breadcrumbLabel="About Us"
@@ -30,7 +30,7 @@ export default function AboutPage() {
         />
         <AboutStory />
         <AboutExperience />
-        <ApartmentCollection />
+        <RoomCollection />
         <AboutLocation />
         <AboutCTA />
       </main>

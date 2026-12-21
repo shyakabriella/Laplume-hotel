@@ -3,11 +3,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "360 View Apartment | Kabeza, Kigali",
-    template: "%s | 360 View Apartment",
+    default: "La Plume Hotel | Kigali",
+    template: "%s | La Plume Hotel",
   },
   description:
-    "Discover 360 View Apartment in Kabeza, Kigali, Rwanda.",
+    "Discover La Plume Hotel at 4 KG 621 St, Kigali, near Women Foundation Ministries (WFM) and Noble Family Church.",
   robots: {
     index: false,
     follow: false,

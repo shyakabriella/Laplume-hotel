@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Room for one",
+    "description": "Visiting Kigali on your own? Share your dates and any preferences for a quiet room.",
+    "images": [
+      "/images/hero/hero3.jpg",
+      "/images/about/about1.jpg",
+      "/images/hero/hero1.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Room for two",
+    "description": "Let us know whether you prefer a shared bed or separate beds so we can check the options for your dates.",
+    "images": [
+      "/images/hero/hero1.jpg",
+      "/images/hero/hero3.jpg",
+      "/images/about/about2.jpg"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Rooms for groups",
+    "description": "Tell us how many adults and children are travelling and how many rooms you need.",
+    "images": [
+      "/images/about/about1.jpg",
+      "/images/hero/hero2.jpg",
+      "/images/hero/hero3.jpg"
+    ]
+  }
+]

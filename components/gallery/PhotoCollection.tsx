@@ -56,7 +56,7 @@ export default function PhotoCollection() {
               <span className={`relative block overflow-hidden bg-[#EDEAE4] ${wide ? "aspect-[4/3]" : "aspect-square"}`}>
                 <img src={photo.image} alt={photo.alt} loading="lazy"
                   className="size-full object-cover transition-transform duration-1000 motion-safe:group-hover:scale-105" />
-                <span className="absolute right-4 bottom-4 grid size-11 place-items-center bg-[#061F33]/75 text-white transition-colors group-hover:bg-white group-hover:text-primary">
+                <span className="absolute right-4 bottom-4 grid size-11 place-items-center bg-[#030164]/75 text-white transition-colors group-hover:bg-white group-hover:text-primary">
                   <Expand size={19} strokeWidth={1.5} />
                 </span>
               </span>

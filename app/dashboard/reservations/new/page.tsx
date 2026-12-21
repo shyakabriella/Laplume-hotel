@@ -1,6 +1,6 @@
 import Reservations from "@/components/reservations/Reservations";
 export const metadata = {
-  title: "New Reservation | 360 View Apartment Kabeza",
+  title: "New Reservation | La Plume Hotel",
 };
 export default function Page() {
   return <Reservations view="new" />;

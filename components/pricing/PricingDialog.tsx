@@ -233,7 +233,7 @@ export default function PricingDialog({
                 <>
                   {calculating ? (
                     <label className="col-span-full">
-                      Apartment
+                      Room
                       <select
                         name="unit_public_id"
                         required
@@ -241,8 +241,8 @@ export default function PricingDialog({
                       >
                         <option value="">
                           {catalog.units.length
-                            ? "Select an apartment"
-                            : "No apartments registered"}
+                            ? "Select a room"
+                            : "No rooms registered"}
                         </option>
                         {catalog.units.map((u) => (
                           <option key={u.public_id} value={u.public_id}>
@@ -272,11 +272,11 @@ export default function PricingDialog({
                           }
                         >
                           <option value="category">Category</option>
-                          <option value="unit">Apartment</option>
+                          <option value="unit">Room</option>
                         </select>
                       </label>
                       <label>
-                        {scope === "unit" ? "Apartment" : "Category"}
+                        {scope === "unit" ? "Room" : "Category"}
                         <select
                           name="target"
                           required
@@ -405,13 +405,13 @@ export default function PricingDialog({
                       How pricing works
                     </summary>
                     <p>
-                      Apartment rules take priority over category rules. Within
+                      Room rules take priority over category rules. Within
                       each scope, seasonal rates come first, then Saturday and
                       Sunday nightly rates, then standard rates. The minimum
                       stay applies to the full visit.
                     </p>
                     <p>
-                      One discount applies per period. Apartment offers take
+                      One discount applies per period. Room offers take
                       priority, then promotions before the longest qualifying
                       extended stay. Discounts round to the nearest franc or
                       cent per period.
